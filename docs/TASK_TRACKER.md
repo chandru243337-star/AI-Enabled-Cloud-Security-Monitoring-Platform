@@ -1,6 +1,6 @@
 # Task Tracker
 
-**Resume pointer:** TASK 03.1  
+**Resume pointer:** TASK 04.1  
 **Last updated:** 2026-11-28  
 
 ---
@@ -21,11 +21,11 @@
 | **02.3** | Phase 2 | CSPM checks | **DONE** | 02.2 | `cspm/`, `CspmService`, `CspmCheck`, `CspmIntegrationTest` | 25 unit + 4 integration = 29 new tests; 91 total pass | None |
 | **02.4** | Phase 2 | NIST checklist | **DONE** | 02.2 | `compliance/`, `NistControl`, `nist-csf-2.0-checklist.json`, `compliance.js` | 13 tests: seed idempotent, score math, role guard, validation; 119 total pass | None |
 | **02.5** | Phase 2 | Findings and compliance screens | **DONE** | 02.3, 02.4 | `findings/FindingController`, `FindingService`, `FindingSpecs`, `findings.js` | 15 tests: filter/sort/pagination/detail/auth; 119 total pass | None |
-| **03.1** | Phase 3 | Normalized event model finalised | **PENDING** | 02.5 | `logs/CloudLog`, `EventCategory` | Mapper coverage, query tests | None |
-| **03.2** | Phase 3 | Anomaly rules | **PENDING** | 03.1 | `detection/rules/ANOM*`, `WindowUtils` | Unit positive/negative/boundary | None |
-| **03.3** | Phase 3 | Intrusion rules | **PENDING** | 03.2 | `detection/rules/INTR*`, seed data | Scenarios A-F unit tests | None |
-| **03.4** | Phase 3 | Network traffic analysis | **PENDING** | 03.3 | `network/`, `network.js` | Totals/top talkers/flow parsing | None |
-| **03.5** | Phase 3 | Correlation and severity | **PENDING** | 03.4 | `correlation/CorrelationService` | Proximity window, severity rules R1-R3 | None |
+| **03.1** | Phase 3 | Normalized event model finalised | **DONE** | 02.5 | `common/SourceType.java`, `logs/CloudLogRepository.java` | `CloudLogRepositoryTest` (3 tests) | None |
+| **03.2** | Phase 3 | Anomaly rules | **DONE** | 03.1 | `detection/rules/ANOM*`, `WindowUtils`, `DetectionRunService` | `AnomalyRulesTest` (5 unit tests) | None |
+| **03.3** | Phase 3 | Intrusion rules | **DONE** | 03.2 | `detection/rules/INTR*`, `known_test_indicators.json` | `IntrusionRulesTest` (7 unit tests) | None |
+| **03.4** | Phase 3 | Network traffic analysis | **DONE** | 03.3 | `network/`, `pages/network.js` | `NetworkAnalysisTest` (2 tests) | None |
+| **03.5** | Phase 3 | Correlation and severity | **DONE** | 03.4 | `correlation/CorrelationService`, `SeverityModel` | `CorrelationServiceTest` (4 tests) | None |
 | **04.1** | Phase 4 | Alerts | **PENDING** | 03.5 | `alerts/AlertService`, `AlertController` | Transition map, min severity | None |
 | **04.2** | Phase 4 | Incidents | **PENDING** | 04.1 | `incidents/IncidentService` | Multi-alert linking, status flow | None |
 | **04.3** | Phase 4 | Simulated response | **PENDING** | 04.2 | `response/ResponseActionService` | Admin approval, safe mode, revert | None |
@@ -43,6 +43,6 @@
 - **Phase 0 Gate:** Completed. Environment verified (JDK 26 targeting 17, Maven mvnd 3.9.16, Git 2.56.1, MySQL 8 reachable, Python 3.14, Graphify 0.9.122). Baseline planning documentation and Git repository initialized.
 - **Phase 1 Gate:** Completed. Full test suite passing (36 tests, 0 failures). Backend scaffold, entities, persistence roundtrips, Spring Security authentication/lockout/CSRF, responsive frontend shell, and authenticated client connection verified.
 - **Phase 2 Gate:** Completed. Tasks 02.1–02.5 done. 119 tests, 0 failures. CSPM (8 checks), NIST CSF 2.0 checklist (22 controls), unified Findings API, frontend pages for Logs/CSPM/Compliance/Findings all working.
-- **Phase 3 Gate:** Pending completion of Task 03.5.
+- **Phase 3 Gate:** Completed. Tasks 03.1–03.5 done. Detection engine (10 rules), Network analysis, and Correlation/SeverityModel (R1-R3) implemented and verified.
 - **Phase 4 Gate:** Pending completion of Task 04.5.
 - **Phase 5 Gate:** Pending completion of Task 05.5.

@@ -1,0 +1,92 @@
+[
+  {
+    "ruleId": "ANOM-001",
+    "name": "Request volume burst",
+    "category": "ANOMALY",
+    "severity": "MEDIUM",
+    "enabled": true,
+    "description": "Non-flow events: fires when a single actor exceeds maxEvents within windowMinutes.",
+    "paramsJson": "{\"windowMinutes\":5,\"maxEvents\":100,\"groupBy\":\"actor\"}"
+  },
+  {
+    "ruleId": "ANOM-002",
+    "name": "Off-hours activity",
+    "category": "ANOMALY",
+    "severity": "LOW",
+    "enabled": true,
+    "description": "Flags events outside UTC business hours for actors with an established in-hours baseline.",
+    "paramsJson": "{\"businessStartHour\":7,\"businessEndHour\":20,\"minBaselineEvents\":20,\"minInHoursRatio\":0.9}"
+  },
+  {
+    "ruleId": "ANOM-003",
+    "name": "Large outbound transfer",
+    "category": "ANOMALY",
+    "severity": "HIGH",
+    "enabled": true,
+    "description": "VPC flow logs: fires when outbound bytes from a private source IP to public destination IPs exceed maxBytes in windowMinutes.",
+    "paramsJson": "{\"windowMinutes\":60,\"maxBytes\":1073741824}"
+  },
+  {
+    "ruleId": "INTR-001",
+    "name": "Repeated failed authentication",
+    "category": "INTRUSION",
+    "severity": "MEDIUM",
+    "enabled": true,
+    "description": "Fires when a source IP records maxFailures or more failed authentication events within windowMinutes.",
+    "paramsJson": "{\"windowMinutes\":10,\"maxFailures\":5,\"groupBy\":\"source_ip\"}"
+  },
+  {
+    "ruleId": "INTR-002",
+    "name": "Password-spray pattern",
+    "category": "INTRUSION",
+    "severity": "HIGH",
+    "enabled": true,
+    "description": "Fires when a single source IP fails authentication against minDistinctActors or more distinct actors within windowMinutes.",
+    "paramsJson": "{\"windowMinutes\":10,\"minDistinctActors\":5}"
+  },
+  {
+    "ruleId": "INTR-003",
+    "name": "Success after repeated failures",
+    "category": "INTRUSION",
+    "severity": "CRITICAL",
+    "enabled": true,
+    "description": "Fires when a successful authentication occurs from an IP that had minPriorFailures or more failures in the preceding window.",
+    "paramsJson": "{\"windowMinutes\":10,\"minPriorFailures\":5}"
+  },
+  {
+    "ruleId": "INTR-004",
+    "name": "Scan-like flow pattern",
+    "category": "INTRUSION",
+    "severity": "MEDIUM",
+    "enabled": true,
+    "description": "VPC flow logs: fires when one source IP touches minDistinctPorts or more distinct destination ports on the same destination IP within windowMinutes.",
+    "paramsJson": "{\"windowMinutes\":5,\"minDistinctPorts\":15}"
+  },
+  {
+    "ruleId": "INTR-005",
+    "name": "Denied-access spike",
+    "category": "INTRUSION",
+    "severity": "MEDIUM",
+    "enabled": true,
+    "description": "Fires when an actor accumulates maxDenied or more DENIED authorization events within windowMinutes.",
+    "paramsJson": "{\"windowMinutes\":10,\"maxDenied\":20,\"groupBy\":\"actor\"}"
+  },
+  {
+    "ruleId": "INTR-006",
+    "name": "Known test indicator",
+    "category": "INTRUSION",
+    "severity": "HIGH",
+    "enabled": true,
+    "description": "Fires when any event involves a source or destination IP listed in known_test_indicators.json.",
+    "paramsJson": "{}"
+  },
+  {
+    "ruleId": "INTR-007",
+    "name": "High-risk API watchlist",
+    "category": "INTRUSION",
+    "severity": "HIGH",
+    "enabled": true,
+    "description": "Fires on high-risk CloudTrail API calls (e.g. StopLogging, DeleteTrail, CreateAccessKey) or root user activity.",
+    "paramsJson": "{\"rootUsageSeverity\":\"HIGH\",\"watchlist\":{\"StopLogging\":\"HIGH\",\"DeleteTrail\":\"HIGH\",\"DeleteFlowLogs\":\"HIGH\",\"DeleteDetector\":\"HIGH\",\"DeletePublicAccessBlock\":\"HIGH\",\"AuthorizeSecurityGroupIngress\":\"MEDIUM\",\"CreateAccessKey\":\"MEDIUM\",\"AttachUserPolicy\":\"MEDIUM\",\"PutUserPolicy\":\"MEDIUM\",\"CreateLoginProfile\":\"MEDIUM\"}}"
+  }
+]

@@ -9,6 +9,8 @@ import { renderLogs } from "./pages/logs.js";
 import { renderCspm } from "./pages/cspm.js";
 import { renderCompliance } from "./pages/compliance.js";
 import { renderFindings } from "./pages/findings.js";
+import { renderDetection } from "./pages/detection.js";
+import { renderNetwork } from "./pages/network.js";
 
 const routes = {
     "/dashboard": {
@@ -33,11 +35,11 @@ const routes = {
     },
     "/detection": {
         title: "Threat Detection Engine",
-        render: (c) => renderPlaceholder(c, "🔍 Threat Detection Engine", "Explainable rule-based anomaly (ANOM-001..003) and intrusion (INTR-001..007) detection rules.", "Phase 3")
+        render: (c) => renderDetection(c)
     },
     "/network": {
         title: "VPC Network Traffic Analysis",
-        render: (c) => renderPlaceholder(c, "🌐 Network Traffic Analysis", "Aggregated VPC flow statistics, top talkers, destination ports, and protocol traffic breakdown.", "Phase 3")
+        render: (c) => renderNetwork(c)
     },
     "/alerts": {
         title: "Security Alerts",
