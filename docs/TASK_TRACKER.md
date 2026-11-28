@@ -1,6 +1,6 @@
 # Task Tracker
 
-**Resume pointer:** TASK 04.1  
+**Resume pointer:** TASK 05.1  
 **Last updated:** 2026-11-28  
 
 ---
@@ -26,11 +26,11 @@
 | **03.3** | Phase 3 | Intrusion rules | **DONE** | 03.2 | `detection/rules/INTR*`, `known_test_indicators.json` | `IntrusionRulesTest` (7 unit tests) | None |
 | **03.4** | Phase 3 | Network traffic analysis | **DONE** | 03.3 | `network/`, `pages/network.js` | `NetworkAnalysisTest` (2 tests) | None |
 | **03.5** | Phase 3 | Correlation and severity | **DONE** | 03.4 | `correlation/CorrelationService`, `SeverityModel` | `CorrelationServiceTest` (4 tests) | None |
-| **04.1** | Phase 4 | Alerts | **PENDING** | 03.5 | `alerts/AlertService`, `AlertController` | Transition map, min severity | None |
-| **04.2** | Phase 4 | Incidents | **PENDING** | 04.1 | `incidents/IncidentService` | Multi-alert linking, status flow | None |
-| **04.3** | Phase 4 | Simulated response | **PENDING** | 04.2 | `response/ResponseActionService` | Admin approval, safe mode, revert | None |
-| **04.4** | Phase 4 | Security assistant | **PENDING** | 04.3 | `assistant/AssistantService` | Grounded intent answers, fallback | None |
-| **04.5** | Phase 4 | Dashboard and reports | **PENDING** | 04.4 | `dashboard/`, `reports/CsvExporter` | Aggregate counts, formula injection test | None |
+| **04.1** | Phase 4 | Alerts | **DONE** | 03.5 | `alerts/AlertService`, `AlertController`, `pages/alerts.js` | `AlertServiceTest` (3 tests) | None |
+| **04.2** | Phase 4 | Incidents | **DONE** | 04.1 | `incidents/IncidentService`, `IncidentController`, `pages/incidents.js` | `IncidentServiceTest` (2 tests) | None |
+| **04.3** | Phase 4 | Simulated response | **DONE** | 04.2 | `response/ResponseActionService`, `ResponseActionController`, `pages/response.js` | `ResponseActionTest` (2 tests) | None |
+| **04.4** | Phase 4 | Security assistant | **DONE** | 04.3 | `assistant/AssistantService`, `AssistantController`, `pages/assistant.js` | `AssistantServiceTest` (3 tests) | None |
+| **04.5** | Phase 4 | Dashboard and reports | **DONE** | 04.4 | `dashboard/DashboardController`, `reports/CsvExporter`, `ReportController`, `pages/dashboard.js`, `reports.js` | `DashboardAndReportTest` (2 tests) | None |
 | **05.1** | Phase 5 | End-to-end integration | **PENDING** | 04.5 | `src/test/java/.../E2EIntegrationTest` | Full pipeline walkthrough test | None |
 | **05.2** | Phase 5 | Security and quality testing | **PENDING** | 05.1 | All modules | Auth walk test, XSS/SQLi audit | None |
 | **05.3** | Phase 5 | Optional AWS read-only integration | **OPTIONAL** | 05.2 | `aws/AwsSyncService` | Mocked SDK tests | AWS account/credentials optional |
@@ -44,5 +44,5 @@
 - **Phase 1 Gate:** Completed. Full test suite passing (36 tests, 0 failures). Backend scaffold, entities, persistence roundtrips, Spring Security authentication/lockout/CSRF, responsive frontend shell, and authenticated client connection verified.
 - **Phase 2 Gate:** Completed. Tasks 02.1–02.5 done. 119 tests, 0 failures. CSPM (8 checks), NIST CSF 2.0 checklist (22 controls), unified Findings API, frontend pages for Logs/CSPM/Compliance/Findings all working.
 - **Phase 3 Gate:** Completed. Tasks 03.1–03.5 done. Detection engine (10 rules), Network analysis, and Correlation/SeverityModel (R1-R3) implemented and verified.
-- **Phase 4 Gate:** Pending completion of Task 04.5.
+- **Phase 4 Gate:** Completed. Tasks 04.1–04.5 done. Alerts, Incidents, Simulated Response, Grounded Security Assistant, Dashboard, and Formula-Safe CSV Reports implemented and verified.
 - **Phase 5 Gate:** Pending completion of Task 05.5.

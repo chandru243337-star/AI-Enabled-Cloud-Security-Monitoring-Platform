@@ -11,11 +11,17 @@ import { renderCompliance } from "./pages/compliance.js";
 import { renderFindings } from "./pages/findings.js";
 import { renderDetection } from "./pages/detection.js";
 import { renderNetwork } from "./pages/network.js";
+import { renderDashboard } from "./pages/dashboard.js";
+import { renderAlerts } from "./pages/alerts.js";
+import { renderIncidents } from "./pages/incidents.js";
+import { renderResponse } from "./pages/response.js";
+import { renderAssistant } from "./pages/assistant.js";
+import { renderReports } from "./pages/reports.js";
 
 const routes = {
     "/dashboard": {
         title: "Security Operations Dashboard",
-        render: (c) => renderPlaceholder(c, "📊 Security Operations Dashboard", "High-level visual metrics including 24h event ingestion, findings by severity, and active security incidents.", "Phase 4")
+        render: (c) => renderDashboard(c)
     },
     "/logs": {
         title: "Normalized Cloud Logs",
@@ -43,23 +49,23 @@ const routes = {
     },
     "/alerts": {
         title: "Security Alerts",
-        render: (c) => renderPlaceholder(c, "🚨 Security Alerts", "Correlated security event alerts filtered by minimum severity threshold with status lifecycle tracking.", "Phase 4")
+        render: (c) => renderAlerts(c)
     },
     "/incidents": {
         title: "Incident Response Management",
-        render: (c) => renderPlaceholder(c, "📁 Incident Response Management", "Multi-alert incident investigation tracking, assignee ownership, and audit timelines.", "Phase 4")
+        render: (c) => renderIncidents(c)
     },
     "/response": {
         title: "Simulated Automated Response",
-        render: (c) => renderPlaceholder(c, "⚡ Simulated Automated Response", "Admin-approved two-person rule simulation actions (IP block, account flag) with reversible execution.", "Phase 4")
+        render: (c) => renderResponse(c)
     },
     "/assistant": {
         title: "Grounded Security Assistant",
-        render: (c) => renderPlaceholder(c, "🤖 Grounded Security Assistant", "Grounded query interface for natural language exploration of logs, findings, and alerts.", "Phase 4")
+        render: (c) => renderAssistant(c)
     },
     "/reports": {
         title: "Audit Trail & Report Exports",
-        render: (c) => renderPlaceholder(c, "📑 Audit Trail & Report Exports", "System audit trails, printable executive summary, and injection-safe CSV export generation.", "Phase 4")
+        render: (c) => renderReports(c)
     },
     "/login": {
         title: "Sign In",
