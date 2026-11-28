@@ -1,6 +1,6 @@
 # Task Tracker
 
-**Resume pointer:** TASK 05.1  
+**Resume pointer:** COMPLETE (All Phases 0–5 DONE)  
 **Last updated:** 2026-11-28  
 
 ---
@@ -31,11 +31,11 @@
 | **04.3** | Phase 4 | Simulated response | **DONE** | 04.2 | `response/ResponseActionService`, `ResponseActionController`, `pages/response.js` | `ResponseActionTest` (2 tests) | None |
 | **04.4** | Phase 4 | Security assistant | **DONE** | 04.3 | `assistant/AssistantService`, `AssistantController`, `pages/assistant.js` | `AssistantServiceTest` (3 tests) | None |
 | **04.5** | Phase 4 | Dashboard and reports | **DONE** | 04.4 | `dashboard/DashboardController`, `reports/CsvExporter`, `ReportController`, `pages/dashboard.js`, `reports.js` | `DashboardAndReportTest` (2 tests) | None |
-| **05.1** | Phase 5 | End-to-end integration | **PENDING** | 04.5 | `src/test/java/.../E2EIntegrationTest` | Full pipeline walkthrough test | None |
-| **05.2** | Phase 5 | Security and quality testing | **PENDING** | 05.1 | All modules | Auth walk test, XSS/SQLi audit | None |
-| **05.3** | Phase 5 | Optional AWS read-only integration | **OPTIONAL** | 05.2 | `aws/AwsSyncService` | Mocked SDK tests | AWS account/credentials optional |
-| **05.4** | Phase 5 | Defect fixing and demo preparation | **PENDING** | 05.2 | `database/schema.sql`, `sample-data/` | Clean-setup walkthrough test | None |
-| **05.5** | Phase 5 | Documentation and final presentation | **PENDING** | 05.4 | `README.md`, `docs/*` | Final documentation review | None |
+| **05.1** | Phase 5 | End-to-end integration | **DONE** | 04.5 | `src/test/java/.../E2EIntegrationTest.java` | Full pipeline walkthrough test | None |
+| **05.2** | Phase 5 | Security and quality testing | **DONE** | 05.1 | All modules | Auth/CSRF/SQLi/CSV-injection/role-guard tests | None |
+| **05.3** | Phase 5 | Optional AWS read-only integration | **SKIPPED (OPTIONAL)** | 05.2 | N/A | Optional per spec | AWS credentials not required |
+| **05.4** | Phase 5 | Defect fixing and demo preparation | **DONE** | 05.2 | `sample-data/*`, `seed/*` | Clean H2 walkthrough verified | None |
+| **05.5** | Phase 5 | Documentation and final presentation | **DONE** | 05.4 | `README.md`, `docs/*` | Final documentation complete | None |
 
 ---
 
@@ -45,4 +45,4 @@
 - **Phase 2 Gate:** Completed. Tasks 02.1–02.5 done. 119 tests, 0 failures. CSPM (8 checks), NIST CSF 2.0 checklist (22 controls), unified Findings API, frontend pages for Logs/CSPM/Compliance/Findings all working.
 - **Phase 3 Gate:** Completed. Tasks 03.1–03.5 done. Detection engine (10 rules), Network analysis, and Correlation/SeverityModel (R1-R3) implemented and verified.
 - **Phase 4 Gate:** Completed. Tasks 04.1–04.5 done. Alerts, Incidents, Simulated Response, Grounded Security Assistant, Dashboard, and Formula-Safe CSV Reports implemented and verified.
-- **Phase 5 Gate:** Pending completion of Task 05.5.
+- **Phase 5 Gate:** Completed. Full E2E integration test, security/role/CSRF/injection checks, and `README.md` completed. Project build complete.

@@ -890,5 +890,11 @@
     "seen": 1795890165.5154967,
     "ast_hash": "4163bb7aed27aa1f38e1241b9469546e",
     "semantic_hash": "4163bb7aed27aa1f38e1241b9469546e"
+  },
+  "backend/src/test/java/com/cloudsec/monitor/E2EIntegrationTest.java": {
+    "mtime": 1795890206.1855373,
+    "seen": 1795890275.1332886,
+    "ast_hash": "d274463a9b29c0a15399c444cfb599a8",
+    "semantic_hash": "d274463a9b29c0a15399c444cfb599a8"
   }
 }
