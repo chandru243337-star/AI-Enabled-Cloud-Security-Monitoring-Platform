@@ -28,4 +28,10 @@ class HealthControllerTest {
                .andExpect(jsonPath("$.time").exists())
                .andExpect(jsonPath("$.database").exists());
     }
+
+    @Test
+    void staticIndex_isServedAtRoot() throws Exception {
+        mockMvc.perform(get("/index.html"))
+               .andExpect(status().isOk());
+    }
 }

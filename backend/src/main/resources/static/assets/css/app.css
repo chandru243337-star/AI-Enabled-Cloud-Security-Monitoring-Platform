@@ -1,0 +1,95 @@
+/* Cloud Security Monitor - Theme & Layout Styling */
+:root {
+    --csm-bg-dark: #0f172a;
+    --csm-card-bg: #1e293b;
+    --csm-border: #334155;
+    --csm-accent: #38bdf8;
+    --csm-text-muted: #94a3b8;
+}
+
+body {
+    background-color: var(--csm-bg-dark);
+    color: #f8fafc;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+}
+
+.sidebar {
+    background-color: #0b1120 !important;
+    border-color: var(--csm-border) !important;
+}
+
+.sidebar .nav-link {
+    color: #cbd5e1;
+    font-weight: 500;
+    transition: all 0.15s ease-in-out;
+}
+
+.sidebar .nav-link:hover {
+    color: #38bdf8;
+    background-color: rgba(56, 189, 248, 0.1);
+}
+
+.sidebar .nav-link.active {
+    color: #ffffff;
+    background-color: #2563eb;
+    font-weight: 600;
+}
+
+.card {
+    background-color: var(--csm-card-bg);
+    border-color: var(--csm-border);
+}
+
+.table-dark {
+    --bs-table-bg: var(--csm-card-bg);
+    --bs-table-border-color: var(--csm-border);
+}
+
+/* Severity Badges */
+.badge-severity-CRITICAL {
+    background-color: #dc2626 !important;
+    color: #ffffff !important;
+}
+
+.badge-severity-HIGH {
+    background-color: #ea580c !important;
+    color: #ffffff !important;
+}
+
+.badge-severity-MEDIUM {
+    background-color: #d97706 !important;
+    color: #ffffff !important;
+}
+
+.badge-severity-LOW {
+    background-color: #16a34a !important;
+    color: #ffffff !important;
+}
+
+.badge-severity-INFO {
+    background-color: #475569 !important;
+    color: #ffffff !important;
+}
+
+/* Provenance Badges */
+.badge-provenance-SAMPLE {
+    background-color: #b45309 !important;
+    color: #fef3c7 !important;
+    border: 1px solid #d97706;
+}
+
+.badge-provenance-AWS {
+    background-color: #1d4ed8 !important;
+    color: #dbeafe !important;
+    border: 1px solid #3b82f6;
+}
+
+/* Empty / Loading State Containers */
+.placeholder-card {
+    border: 2px dashed var(--csm-border);
+    border-radius: 0.5rem;
+    padding: 3rem;
+    text-align: center;
+    background-color: rgba(30, 41, 59, 0.5);
+}

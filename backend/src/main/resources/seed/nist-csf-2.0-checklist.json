@@ -1,0 +1,200 @@
+[
+  {
+    "functionCode": "GV",
+    "functionName": "Govern",
+    "code": "GV.OC",
+    "categoryName": "Organizational Context",
+    "description": "Define the mission, stakeholders, legal obligations, and risk appetite that bound every cybersecurity decision the organization makes.",
+    "recommendedAction": "Document organizational risk tolerance and regulatory obligations in a governance charter reviewed annually.",
+    "status": "NOT_ASSESSED"
+  },
+  {
+    "functionCode": "GV",
+    "functionName": "Govern",
+    "code": "GV.RM",
+    "categoryName": "Risk Management Strategy",
+    "description": "Establish and communicate a consistent risk management strategy so that security investments align with business priorities.",
+    "recommendedAction": "Create a formal risk management policy that links asset criticality ratings to mitigation budgets and decision thresholds.",
+    "status": "NOT_ASSESSED"
+  },
+  {
+    "functionCode": "GV",
+    "functionName": "Govern",
+    "code": "GV.RR",
+    "categoryName": "Roles, Responsibilities, and Authorities",
+    "description": "Assign and communicate clear cybersecurity ownership so every control has an accountable team and escalation path.",
+    "recommendedAction": "Publish a RACI matrix mapping each security control to an owner, approver, and escalation contact.",
+    "status": "NOT_ASSESSED"
+  },
+  {
+    "functionCode": "GV",
+    "functionName": "Govern",
+    "code": "GV.PO",
+    "categoryName": "Policy",
+    "description": "Maintain written cybersecurity policies that set minimum-security baselines, are reviewed regularly, and are enforced consistently.",
+    "recommendedAction": "Review all security policies annually; track policy exceptions with compensating controls and expiry dates.",
+    "status": "NOT_ASSESSED"
+  },
+  {
+    "functionCode": "GV",
+    "functionName": "Govern",
+    "code": "GV.OV",
+    "categoryName": "Oversight",
+    "description": "Senior leadership reviews cybersecurity performance metrics and program effectiveness on a defined cadence.",
+    "recommendedAction": "Schedule quarterly executive briefings using KPI dashboards that include open-finding counts and mean-time-to-remediate.",
+    "status": "NOT_ASSESSED"
+  },
+  {
+    "functionCode": "GV",
+    "functionName": "Govern",
+    "code": "GV.SC",
+    "categoryName": "Cybersecurity Supply Chain Risk Management",
+    "description": "Extend security requirements to suppliers, vendors, and partners whose products or services could introduce risk into the organization.",
+    "recommendedAction": "Require vendors to complete annual security questionnaires and include security clauses in all new contracts.",
+    "status": "NOT_ASSESSED"
+  },
+  {
+    "functionCode": "ID",
+    "functionName": "Identify",
+    "code": "ID.AM",
+    "categoryName": "Asset Management",
+    "description": "Maintain a current and accurate inventory of all hardware, software, data, and cloud resources so risks can be properly scoped.",
+    "recommendedAction": "Run automated discovery scans weekly and reconcile the asset register against cloud resource APIs monthly.",
+    "status": "NOT_ASSESSED"
+  },
+  {
+    "functionCode": "ID",
+    "functionName": "Identify",
+    "code": "ID.RA",
+    "categoryName": "Risk Assessment",
+    "description": "Regularly evaluate threats, vulnerabilities, and potential impact to prioritize remediation and resource allocation.",
+    "recommendedAction": "Conduct a formal risk assessment at least annually and after any major infrastructure change, documenting likelihood and impact scores.",
+    "status": "NOT_ASSESSED"
+  },
+  {
+    "functionCode": "ID",
+    "functionName": "Identify",
+    "code": "ID.IM",
+    "categoryName": "Improvement",
+    "description": "Incorporate lessons learned from incidents, exercises, and assessments into continuous improvements to security posture.",
+    "recommendedAction": "Hold post-incident reviews within five business days of closure and track resulting action items to completion.",
+    "status": "NOT_ASSESSED"
+  },
+  {
+    "functionCode": "PR",
+    "functionName": "Protect",
+    "code": "PR.AA",
+    "categoryName": "Identity Management, Authentication, and Access Control",
+    "description": "Enforce least-privilege access with strong authentication so only authorized users and services reach sensitive resources.",
+    "recommendedAction": "Enable MFA for all console-enabled accounts, review access permissions quarterly, and remove unused credentials promptly.",
+    "status": "NOT_ASSESSED"
+  },
+  {
+    "functionCode": "PR",
+    "functionName": "Protect",
+    "code": "PR.AT",
+    "categoryName": "Awareness and Training",
+    "description": "Equip all personnel with the security knowledge and skills needed to recognize and respond to threats relevant to their role.",
+    "recommendedAction": "Deliver role-based security training at onboarding and annually, with phishing simulations at least twice per year.",
+    "status": "NOT_ASSESSED"
+  },
+  {
+    "functionCode": "PR",
+    "functionName": "Protect",
+    "code": "PR.DS",
+    "categoryName": "Data Security",
+    "description": "Protect data at rest and in transit using encryption, classification, and access controls proportional to sensitivity.",
+    "recommendedAction": "Enable server-side encryption for all storage buckets and databases, and enforce TLS 1.2+ on all data-in-transit channels.",
+    "status": "NOT_ASSESSED"
+  },
+  {
+    "functionCode": "PR",
+    "functionName": "Protect",
+    "code": "PR.PS",
+    "categoryName": "Platform Security",
+    "description": "Harden platforms and software through configuration baselines, patch management, and removal of unnecessary components.",
+    "recommendedAction": "Apply OS and dependency patches within 30 days of release; enforce CIS benchmark configurations on all compute resources.",
+    "status": "NOT_ASSESSED"
+  },
+  {
+    "functionCode": "PR",
+    "functionName": "Protect",
+    "code": "PR.IR",
+    "categoryName": "Technology Infrastructure Resilience",
+    "description": "Design systems to withstand and recover from failures, surges, or attacks without unacceptable loss of availability.",
+    "recommendedAction": "Test backup restoration quarterly and conduct failover drills for critical services at least once per year.",
+    "status": "NOT_ASSESSED"
+  },
+  {
+    "functionCode": "DE",
+    "functionName": "Detect",
+    "code": "DE.CM",
+    "categoryName": "Continuous Monitoring",
+    "description": "Continuously collect and analyze security telemetry from logs, network flows, and configuration states to identify anomalies.",
+    "recommendedAction": "Enable CloudTrail and VPC Flow Logs across all regions; ingest logs into a centralized SIEM with alerting rules for key indicators.",
+    "status": "NOT_ASSESSED"
+  },
+  {
+    "functionCode": "DE",
+    "functionName": "Detect",
+    "code": "DE.AE",
+    "categoryName": "Adverse Event Analysis",
+    "description": "Analyze detected events to distinguish security incidents from benign activity and determine scope and impact.",
+    "recommendedAction": "Define triage runbooks for each alert type and track mean time to triage as a performance metric reviewed monthly.",
+    "status": "NOT_ASSESSED"
+  },
+  {
+    "functionCode": "RS",
+    "functionName": "Respond",
+    "code": "RS.MA",
+    "categoryName": "Incident Management",
+    "description": "Execute a structured incident response process that contains impact, coordinates stakeholders, and preserves evidence.",
+    "recommendedAction": "Maintain an incident response plan with defined severity tiers, escalation paths, and 24-hour initial-response SLAs.",
+    "status": "NOT_ASSESSED"
+  },
+  {
+    "functionCode": "RS",
+    "functionName": "Respond",
+    "code": "RS.AN",
+    "categoryName": "Incident Analysis",
+    "description": "Investigate incidents thoroughly to establish root cause, affected assets, and attacker techniques.",
+    "recommendedAction": "Retain logs for at least 12 months and document investigation findings in a structured incident report within 48 hours of closure.",
+    "status": "NOT_ASSESSED"
+  },
+  {
+    "functionCode": "RS",
+    "functionName": "Respond",
+    "code": "RS.CO",
+    "categoryName": "Incident Response Reporting and Communication",
+    "description": "Notify internal and external stakeholders in a timely, accurate, and legally compliant manner during and after incidents.",
+    "recommendedAction": "Pre-draft notification templates for each incident severity tier and test the communication plan in annual tabletop exercises.",
+    "status": "NOT_ASSESSED"
+  },
+  {
+    "functionCode": "RS",
+    "functionName": "Respond",
+    "code": "RS.MI",
+    "categoryName": "Incident Mitigation",
+    "description": "Take targeted actions to stop ongoing attacks, limit damage, and prevent recurrence of the same incident class.",
+    "recommendedAction": "Define and test containment playbooks (e.g., automated IP block, account suspension) for the top five incident types.",
+    "status": "NOT_ASSESSED"
+  },
+  {
+    "functionCode": "RC",
+    "functionName": "Recover",
+    "code": "RC.RP",
+    "categoryName": "Incident Recovery Plan Execution",
+    "description": "Restore affected systems and services to normal operation safely and verifiably following a security incident.",
+    "recommendedAction": "Define recovery time objectives for every critical service and validate them through controlled restoration exercises twice yearly.",
+    "status": "NOT_ASSESSED"
+  },
+  {
+    "functionCode": "RC",
+    "functionName": "Recover",
+    "code": "RC.CO",
+    "categoryName": "Incident Recovery Communication",
+    "description": "Communicate openly and accurately with affected parties about recovery status, timelines, and lessons learned after an incident.",
+    "recommendedAction": "Issue public or internal status updates at defined intervals during recovery and a final closure summary within five business days.",
+    "status": "NOT_ASSESSED"
+  }
+]

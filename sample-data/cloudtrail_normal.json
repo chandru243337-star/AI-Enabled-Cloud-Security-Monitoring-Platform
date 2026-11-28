@@ -1,0 +1,2706 @@
+{
+  "Records": [
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T08:03:16Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.20",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "svc-etl",
+        "arn": "arn:aws:iam::123456789012:user/svc-etl"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c60"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T08:04:25Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.13",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dave",
+        "arn": "arn:aws:iam::123456789012:user/dave"
+      },
+      "responseElements": {
+        "ConsoleLogin": "Success"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T08:07:15Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.14",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "erin",
+        "arn": "arn:aws:iam::123456789012:user/erin"
+      },
+      "responseElements": {
+        "ConsoleLogin": "Success"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T08:07:40Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "bob",
+        "arn": "arn:aws:iam::123456789012:user/bob"
+      },
+      "responseElements": {
+        "ConsoleLogin": "Success"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T08:08:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.2.40",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "dev-svc",
+        "arn": "arn:aws:iam::123456789012:user/dev-svc"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c24"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T08:08:16Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.12",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "carol",
+        "arn": "arn:aws:iam::123456789012:user/carol"
+      },
+      "responseElements": {
+        "ConsoleLogin": "Success"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T08:10:07Z",
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.10",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "alice",
+        "arn": "arn:aws:iam::123456789012:user/alice"
+      },
+      "responseElements": {
+        "ConsoleLogin": "Success"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T08:25:47Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.10",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "alice",
+        "arn": "arn:aws:iam::123456789012:user/alice"
+      },
+      "errorCode": "AccessDenied",
+      "errorMessage": "Simulated AccessDenied for GetObject",
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T08:26:28Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.14",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "erin",
+        "arn": "arn:aws:iam::123456789012:user/erin"
+      },
+      "errorCode": "AccessDenied",
+      "errorMessage": "Simulated AccessDenied for GetObject",
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T08:26:56Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.2.40",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "dev-svc",
+        "arn": "arn:aws:iam::123456789012:user/dev-svc"
+      },
+      "errorCode": "AccessDenied",
+      "errorMessage": "Simulated AccessDenied for GetObject",
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T08:27:42Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.20",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "svc-etl",
+        "arn": "arn:aws:iam::123456789012:user/svc-etl"
+      },
+      "errorCode": "AccessDenied",
+      "errorMessage": "Simulated AccessDenied for GetObject",
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T08:30:10Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "bob",
+        "arn": "arn:aws:iam::123456789012:user/bob"
+      },
+      "errorCode": "AccessDenied",
+      "errorMessage": "Simulated AccessDenied for GetObject",
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T08:33:55Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.12",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "carol",
+        "arn": "arn:aws:iam::123456789012:user/carol"
+      },
+      "errorCode": "AccessDenied",
+      "errorMessage": "Simulated AccessDenied for GetObject",
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T08:35:41Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.13",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dave",
+        "arn": "arn:aws:iam::123456789012:user/dave"
+      },
+      "errorCode": "AccessDenied",
+      "errorMessage": "Simulated AccessDenied for GetObject",
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T08:50:43Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.12",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "carol",
+        "arn": "arn:aws:iam::123456789012:user/carol"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T08:52:34Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.2.40",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "dev-svc",
+        "arn": "arn:aws:iam::123456789012:user/dev-svc"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T08:54:15Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.10",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "alice",
+        "arn": "arn:aws:iam::123456789012:user/alice"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T08:55:22Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "bob",
+        "arn": "arn:aws:iam::123456789012:user/bob"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T08:55:28Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.13",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dave",
+        "arn": "arn:aws:iam::123456789012:user/dave"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T08:58:06Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.14",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "erin",
+        "arn": "arn:aws:iam::123456789012:user/erin"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T09:00:19Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.20",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "svc-etl",
+        "arn": "arn:aws:iam::123456789012:user/svc-etl"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T09:16:15Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.13",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dave",
+        "arn": "arn:aws:iam::123456789012:user/dave"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c38"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T09:17:47Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.10",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "alice",
+        "arn": "arn:aws:iam::123456789012:user/alice"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c23"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T09:20:37Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.2.40",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "dev-svc",
+        "arn": "arn:aws:iam::123456789012:user/dev-svc"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c80"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T09:20:59Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.20",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "svc-etl",
+        "arn": "arn:aws:iam::123456789012:user/svc-etl"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c19"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T09:25:17Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "bob",
+        "arn": "arn:aws:iam::123456789012:user/bob"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c99"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T09:25:34Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.14",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "erin",
+        "arn": "arn:aws:iam::123456789012:user/erin"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c11"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T09:25:56Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.12",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "carol",
+        "arn": "arn:aws:iam::123456789012:user/carol"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c78"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T09:40:29Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.20",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "svc-etl",
+        "arn": "arn:aws:iam::123456789012:user/svc-etl"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T09:41:21Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.13",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dave",
+        "arn": "arn:aws:iam::123456789012:user/dave"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T09:41:59Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.14",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "erin",
+        "arn": "arn:aws:iam::123456789012:user/erin"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T09:42:27Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.2.40",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "dev-svc",
+        "arn": "arn:aws:iam::123456789012:user/dev-svc"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T09:44:49Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.12",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "carol",
+        "arn": "arn:aws:iam::123456789012:user/carol"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T09:50:41Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "bob",
+        "arn": "arn:aws:iam::123456789012:user/bob"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T09:50:47Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.10",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "alice",
+        "arn": "arn:aws:iam::123456789012:user/alice"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T10:05:19Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.2.40",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "dev-svc",
+        "arn": "arn:aws:iam::123456789012:user/dev-svc"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T10:06:18Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.12",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "carol",
+        "arn": "arn:aws:iam::123456789012:user/carol"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T10:06:34Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.20",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "svc-etl",
+        "arn": "arn:aws:iam::123456789012:user/svc-etl"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T10:07:26Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.14",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "erin",
+        "arn": "arn:aws:iam::123456789012:user/erin"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T10:14:27Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.10",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "alice",
+        "arn": "arn:aws:iam::123456789012:user/alice"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T10:14:35Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.13",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dave",
+        "arn": "arn:aws:iam::123456789012:user/dave"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T10:14:40Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "bob",
+        "arn": "arn:aws:iam::123456789012:user/bob"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T10:30:05Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.10",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "alice",
+        "arn": "arn:aws:iam::123456789012:user/alice"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c37"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T10:30:57Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.2.40",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "dev-svc",
+        "arn": "arn:aws:iam::123456789012:user/dev-svc"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c55"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T10:32:29Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.12",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "carol",
+        "arn": "arn:aws:iam::123456789012:user/carol"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c10"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T10:37:13Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.14",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "erin",
+        "arn": "arn:aws:iam::123456789012:user/erin"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c61"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T10:38:16Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.20",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "svc-etl",
+        "arn": "arn:aws:iam::123456789012:user/svc-etl"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c26"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T10:38:46Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "bob",
+        "arn": "arn:aws:iam::123456789012:user/bob"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c41"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T10:39:14Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.13",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dave",
+        "arn": "arn:aws:iam::123456789012:user/dave"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c10"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T10:55:10Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.14",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "erin",
+        "arn": "arn:aws:iam::123456789012:user/erin"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T10:56:45Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.13",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dave",
+        "arn": "arn:aws:iam::123456789012:user/dave"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T10:57:29Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "bob",
+        "arn": "arn:aws:iam::123456789012:user/bob"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T10:58:32Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.10",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "alice",
+        "arn": "arn:aws:iam::123456789012:user/alice"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T10:58:43Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.2.40",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "dev-svc",
+        "arn": "arn:aws:iam::123456789012:user/dev-svc"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T10:59:32Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.12",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "carol",
+        "arn": "arn:aws:iam::123456789012:user/carol"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T11:00:56Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.20",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "svc-etl",
+        "arn": "arn:aws:iam::123456789012:user/svc-etl"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T11:20:24Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.14",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "erin",
+        "arn": "arn:aws:iam::123456789012:user/erin"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T11:23:04Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.13",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dave",
+        "arn": "arn:aws:iam::123456789012:user/dave"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T11:23:23Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.20",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "svc-etl",
+        "arn": "arn:aws:iam::123456789012:user/svc-etl"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T11:24:59Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "bob",
+        "arn": "arn:aws:iam::123456789012:user/bob"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T11:28:12Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.10",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "alice",
+        "arn": "arn:aws:iam::123456789012:user/alice"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T11:28:58Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.12",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "carol",
+        "arn": "arn:aws:iam::123456789012:user/carol"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T11:30:06Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.2.40",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "dev-svc",
+        "arn": "arn:aws:iam::123456789012:user/dev-svc"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T11:47:28Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.20",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "svc-etl",
+        "arn": "arn:aws:iam::123456789012:user/svc-etl"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c79"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T11:48:28Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.10",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "alice",
+        "arn": "arn:aws:iam::123456789012:user/alice"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c85"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T11:50:04Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.13",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dave",
+        "arn": "arn:aws:iam::123456789012:user/dave"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c75"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T11:52:18Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.14",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "erin",
+        "arn": "arn:aws:iam::123456789012:user/erin"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c64"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T11:53:56Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.2.40",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "dev-svc",
+        "arn": "arn:aws:iam::123456789012:user/dev-svc"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c62"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T11:55:19Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.12",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "carol",
+        "arn": "arn:aws:iam::123456789012:user/carol"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c91"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T11:55:20Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "bob",
+        "arn": "arn:aws:iam::123456789012:user/bob"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c17"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T12:13:17Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.13",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dave",
+        "arn": "arn:aws:iam::123456789012:user/dave"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T12:13:52Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "bob",
+        "arn": "arn:aws:iam::123456789012:user/bob"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T12:14:39Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.20",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "svc-etl",
+        "arn": "arn:aws:iam::123456789012:user/svc-etl"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T12:14:51Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.10",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "alice",
+        "arn": "arn:aws:iam::123456789012:user/alice"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T12:18:38Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.12",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "carol",
+        "arn": "arn:aws:iam::123456789012:user/carol"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T12:18:42Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.14",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "erin",
+        "arn": "arn:aws:iam::123456789012:user/erin"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T12:19:47Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.2.40",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "dev-svc",
+        "arn": "arn:aws:iam::123456789012:user/dev-svc"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T12:37:12Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.14",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "erin",
+        "arn": "arn:aws:iam::123456789012:user/erin"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T12:37:23Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.12",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "carol",
+        "arn": "arn:aws:iam::123456789012:user/carol"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T12:37:44Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.10",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "alice",
+        "arn": "arn:aws:iam::123456789012:user/alice"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T12:38:34Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.13",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dave",
+        "arn": "arn:aws:iam::123456789012:user/dave"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T12:38:55Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.2.40",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "dev-svc",
+        "arn": "arn:aws:iam::123456789012:user/dev-svc"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T12:40:25Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "bob",
+        "arn": "arn:aws:iam::123456789012:user/bob"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T12:45:52Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.20",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "svc-etl",
+        "arn": "arn:aws:iam::123456789012:user/svc-etl"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T13:01:13Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "bob",
+        "arn": "arn:aws:iam::123456789012:user/bob"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c82"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T13:02:56Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.2.40",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "dev-svc",
+        "arn": "arn:aws:iam::123456789012:user/dev-svc"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c62"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T13:03:03Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.14",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "erin",
+        "arn": "arn:aws:iam::123456789012:user/erin"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c84"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T13:05:17Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.10",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "alice",
+        "arn": "arn:aws:iam::123456789012:user/alice"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c29"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T13:08:49Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.12",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "carol",
+        "arn": "arn:aws:iam::123456789012:user/carol"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c77"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T13:09:36Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.13",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dave",
+        "arn": "arn:aws:iam::123456789012:user/dave"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c70"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T13:10:06Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.20",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "svc-etl",
+        "arn": "arn:aws:iam::123456789012:user/svc-etl"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c27"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T13:25:11Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.2.40",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "dev-svc",
+        "arn": "arn:aws:iam::123456789012:user/dev-svc"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T13:25:38Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.12",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "carol",
+        "arn": "arn:aws:iam::123456789012:user/carol"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T13:28:48Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.10",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "alice",
+        "arn": "arn:aws:iam::123456789012:user/alice"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T13:28:50Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.13",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dave",
+        "arn": "arn:aws:iam::123456789012:user/dave"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T13:29:07Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.20",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "svc-etl",
+        "arn": "arn:aws:iam::123456789012:user/svc-etl"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T13:30:13Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "bob",
+        "arn": "arn:aws:iam::123456789012:user/bob"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T13:33:03Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.14",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "erin",
+        "arn": "arn:aws:iam::123456789012:user/erin"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T13:50:03Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.14",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "erin",
+        "arn": "arn:aws:iam::123456789012:user/erin"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T13:51:05Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.10",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "alice",
+        "arn": "arn:aws:iam::123456789012:user/alice"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T13:56:12Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.13",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dave",
+        "arn": "arn:aws:iam::123456789012:user/dave"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T13:56:51Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.2.40",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "dev-svc",
+        "arn": "arn:aws:iam::123456789012:user/dev-svc"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T13:56:56Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "bob",
+        "arn": "arn:aws:iam::123456789012:user/bob"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T13:57:01Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.12",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "carol",
+        "arn": "arn:aws:iam::123456789012:user/carol"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T13:58:09Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.20",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "svc-etl",
+        "arn": "arn:aws:iam::123456789012:user/svc-etl"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T14:16:22Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.10",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "alice",
+        "arn": "arn:aws:iam::123456789012:user/alice"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c54"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T14:16:42Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.13",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dave",
+        "arn": "arn:aws:iam::123456789012:user/dave"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c65"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T14:17:16Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "bob",
+        "arn": "arn:aws:iam::123456789012:user/bob"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c27"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T14:19:10Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.2.40",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "dev-svc",
+        "arn": "arn:aws:iam::123456789012:user/dev-svc"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c99"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T14:19:38Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.20",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "svc-etl",
+        "arn": "arn:aws:iam::123456789012:user/svc-etl"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c36"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T14:20:56Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.12",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "carol",
+        "arn": "arn:aws:iam::123456789012:user/carol"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c49"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T14:23:58Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.14",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "erin",
+        "arn": "arn:aws:iam::123456789012:user/erin"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c77"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T14:41:24Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.2.40",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "dev-svc",
+        "arn": "arn:aws:iam::123456789012:user/dev-svc"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T14:42:03Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.14",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "erin",
+        "arn": "arn:aws:iam::123456789012:user/erin"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T14:43:03Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.12",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "carol",
+        "arn": "arn:aws:iam::123456789012:user/carol"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T14:43:47Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "bob",
+        "arn": "arn:aws:iam::123456789012:user/bob"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T14:45:13Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.20",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "svc-etl",
+        "arn": "arn:aws:iam::123456789012:user/svc-etl"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T14:45:27Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.13",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dave",
+        "arn": "arn:aws:iam::123456789012:user/dave"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T14:49:16Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.10",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "alice",
+        "arn": "arn:aws:iam::123456789012:user/alice"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T15:07:04Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.14",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "erin",
+        "arn": "arn:aws:iam::123456789012:user/erin"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T15:12:14Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.2.40",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "dev-svc",
+        "arn": "arn:aws:iam::123456789012:user/dev-svc"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T15:12:34Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.10",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "alice",
+        "arn": "arn:aws:iam::123456789012:user/alice"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T15:12:55Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.13",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dave",
+        "arn": "arn:aws:iam::123456789012:user/dave"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T15:13:31Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.20",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "svc-etl",
+        "arn": "arn:aws:iam::123456789012:user/svc-etl"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T15:14:05Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.12",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "carol",
+        "arn": "arn:aws:iam::123456789012:user/carol"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T15:14:27Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "bob",
+        "arn": "arn:aws:iam::123456789012:user/bob"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T15:30:05Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.20",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "svc-etl",
+        "arn": "arn:aws:iam::123456789012:user/svc-etl"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c91"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T15:35:14Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "bob",
+        "arn": "arn:aws:iam::123456789012:user/bob"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c27"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T15:36:05Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.10",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "alice",
+        "arn": "arn:aws:iam::123456789012:user/alice"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c80"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T15:37:22Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.2.40",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "dev-svc",
+        "arn": "arn:aws:iam::123456789012:user/dev-svc"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c49"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T15:37:52Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.12",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "carol",
+        "arn": "arn:aws:iam::123456789012:user/carol"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c18"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T15:40:41Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.13",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dave",
+        "arn": "arn:aws:iam::123456789012:user/dave"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c92"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T15:40:55Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.14",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "erin",
+        "arn": "arn:aws:iam::123456789012:user/erin"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c40"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T15:56:03Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.13",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dave",
+        "arn": "arn:aws:iam::123456789012:user/dave"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T15:58:14Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.2.40",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "dev-svc",
+        "arn": "arn:aws:iam::123456789012:user/dev-svc"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T15:59:53Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.10",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "alice",
+        "arn": "arn:aws:iam::123456789012:user/alice"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T16:01:07Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.14",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "erin",
+        "arn": "arn:aws:iam::123456789012:user/erin"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T16:01:53Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.20",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "svc-etl",
+        "arn": "arn:aws:iam::123456789012:user/svc-etl"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T16:03:31Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "bob",
+        "arn": "arn:aws:iam::123456789012:user/bob"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T16:03:49Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.12",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "carol",
+        "arn": "arn:aws:iam::123456789012:user/carol"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T16:20:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.20",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "svc-etl",
+        "arn": "arn:aws:iam::123456789012:user/svc-etl"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T16:20:55Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "bob",
+        "arn": "arn:aws:iam::123456789012:user/bob"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T16:22:42Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.12",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "carol",
+        "arn": "arn:aws:iam::123456789012:user/carol"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T16:25:51Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.13",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dave",
+        "arn": "arn:aws:iam::123456789012:user/dave"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T16:29:12Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.10",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "alice",
+        "arn": "arn:aws:iam::123456789012:user/alice"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T16:29:38Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.14",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "erin",
+        "arn": "arn:aws:iam::123456789012:user/erin"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T16:30:12Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.2.40",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "dev-svc",
+        "arn": "arn:aws:iam::123456789012:user/dev-svc"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T16:45:42Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.10",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "alice",
+        "arn": "arn:aws:iam::123456789012:user/alice"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c39"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T16:47:40Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "bob",
+        "arn": "arn:aws:iam::123456789012:user/bob"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c30"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T16:47:40Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.20",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "svc-etl",
+        "arn": "arn:aws:iam::123456789012:user/svc-etl"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c43"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T16:48:12Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.13",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dave",
+        "arn": "arn:aws:iam::123456789012:user/dave"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c34"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T16:50:17Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.2.40",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "dev-svc",
+        "arn": "arn:aws:iam::123456789012:user/dev-svc"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c18"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T16:53:10Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.12",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "carol",
+        "arn": "arn:aws:iam::123456789012:user/carol"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c43"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T16:54:05Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "DescribeInstances",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.14",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "erin",
+        "arn": "arn:aws:iam::123456789012:user/erin"
+      },
+      "requestParameters": {
+        "instanceId": "i-0a1b2c63"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T17:12:47Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.20",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "svc-etl",
+        "arn": "arn:aws:iam::123456789012:user/svc-etl"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T17:14:05Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.10",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "alice",
+        "arn": "arn:aws:iam::123456789012:user/alice"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T17:14:22Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.2.40",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "dev-svc",
+        "arn": "arn:aws:iam::123456789012:user/dev-svc"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T17:18:28Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.13",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dave",
+        "arn": "arn:aws:iam::123456789012:user/dave"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T17:18:55Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.12",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "carol",
+        "arn": "arn:aws:iam::123456789012:user/carol"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T17:20:27Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "bob",
+        "arn": "arn:aws:iam::123456789012:user/bob"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T17:20:37Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.14",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "erin",
+        "arn": "arn:aws:iam::123456789012:user/erin"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T17:36:24Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.10",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "alice",
+        "arn": "arn:aws:iam::123456789012:user/alice"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T17:38:59Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.12",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "carol",
+        "arn": "arn:aws:iam::123456789012:user/carol"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T17:39:13Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.14",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "erin",
+        "arn": "arn:aws:iam::123456789012:user/erin"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T17:41:11Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.13",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "dave",
+        "arn": "arn:aws:iam::123456789012:user/dave"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T17:41:24Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.11",
+      "userIdentity": {
+        "type": "IAMUser",
+        "userName": "bob",
+        "arn": "arn:aws:iam::123456789012:user/bob"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T17:43:45Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.1.20",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "svc-etl",
+        "arn": "arn:aws:iam::123456789012:user/svc-etl"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    },
+    {
+      "eventVersion": "1.08",
+      "eventTime": "2026-03-10T17:45:53Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBucket",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.2.40",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "userName": "dev-svc",
+        "arn": "arn:aws:iam::123456789012:user/dev-svc"
+      },
+      "requestParameters": {
+        "bucketName": "csm-app-data"
+      }
+    }
+  ]
+}

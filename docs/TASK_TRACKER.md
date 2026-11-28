@@ -1,6 +1,6 @@
 # Task Tracker
 
-**Resume pointer:** TASK 01.1  
+**Resume pointer:** TASK 03.1  
 **Last updated:** 2026-11-28  
 
 ---
@@ -11,16 +11,16 @@
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **00.1** | Phase 0 | Inspect environment | **DONE** | None | `docs/ENVIRONMENT_REPORT.md` | Verification commands | None |
 | **00.2** | Phase 0 | Planning documents and tracker | **DONE** | 00.1 | `docs/*`, `.gitignore`, `.graphifyignore` | File existence checks | None |
-| **01.1** | Phase 1 | Backend scaffold and health endpoint | **PENDING** | 00.2 | `backend/pom.xml`, `backend/src/...` | Context load, /api/health | None |
-| **01.2** | Phase 1 | MySQL and persistence | **PENDING** | 01.1 | `backend/src/main/java/...` | @DataJpaTest persistence round-trip | None |
-| **01.3** | Phase 1 | Authentication and roles | **PENDING** | 01.2 | `auth/`, `config/SecurityConfig.java` | MockMvc auth/CSRF/lockout | None |
-| **01.4** | Phase 1 | Frontend shell | **PENDING** | 01.3 | `backend/.../static/*` | node --check, UI load | None |
-| **01.5** | Phase 1 | Connect frontend to backend | **PENDING** | 01.4 | `static/assets/js/api.js`, `auth.js` | E2E login/logout, static serve | None |
-| **02.1** | Phase 2 | Log model and upload API | **PENDING** | 01.5 | `logs/LogUpload*`, `logs/LogController` | Validation, size, bad row checks | None |
-| **02.2** | Phase 2 | Parsing, normalization, viewer | **PENDING** | 02.1 | `parsers/`, `EventMapper`, `Logs.js` | Unit mapping tests, normal upload | None |
-| **02.3** | Phase 2 | CSPM checks | **PENDING** | 02.2 | `cspm/`, `CspmService`, `CspmCheck` | 8 checks unit tests, idempotent scan | None |
-| **02.4** | Phase 2 | NIST checklist | **PENDING** | 02.2 | `compliance/`, `NistControl` | Score math, role enforcement | None |
-| **02.5** | Phase 2 | Findings and compliance screens | **PENDING** | 02.3, 02.4 | `findings/`, `static/.../findings.js` | API filter/sort, UI load tests | None |
+| **01.1** | Phase 1 | Backend scaffold and health endpoint | **DONE** | 00.2 | `backend/pom.xml`, `backend/src/...` | Context load, /api/health (2 tests) | None |
+| **01.2** | Phase 1 | MySQL and persistence | **DONE** | 01.1 | `backend/src/main/java/...` | @DataJpaTest persistence round-trip (8 tests) | None |
+| **01.3** | Phase 1 | Authentication and roles | **DONE** | 01.2 | `auth/`, `config/SecurityConfig.java` | MockMvc auth/CSRF/lockout (10 tests) | None |
+| **01.4** | Phase 1 | Frontend shell | **DONE** | 01.3 | `backend/.../static/*` | node --check syntax, UI components | None |
+| **01.5** | Phase 1 | Connect frontend to backend | **DONE** | 01.4 | `static/assets/js/api.js`, `auth.js` | Full suite (36 tests, 0 failures), static serve | None |
+| **02.1** | Phase 2 | Log model and upload API | **DONE** | 01.5 | `logs/LogUpload*`, `logs/LogController`, `common/HashUtilsTest` | Validation pipeline, 413, 400, 422, audit (14 tests) | None |
+| **02.2** | Phase 2 | Parsing, normalization, viewer | **DONE** | 02.1 | `logs/parsers/*`, `LogSpecs`, `sample-data/*`, `pages/logs.js` | Mapping rules, filters, 168-log upload, node --check (12 new tests, 62 total) | None |
+| **02.3** | Phase 2 | CSPM checks | **DONE** | 02.2 | `cspm/`, `CspmService`, `CspmCheck`, `CspmIntegrationTest` | 25 unit + 4 integration = 29 new tests; 91 total pass | None |
+| **02.4** | Phase 2 | NIST checklist | **DONE** | 02.2 | `compliance/`, `NistControl`, `nist-csf-2.0-checklist.json`, `compliance.js` | 13 tests: seed idempotent, score math, role guard, validation; 119 total pass | None |
+| **02.5** | Phase 2 | Findings and compliance screens | **DONE** | 02.3, 02.4 | `findings/FindingController`, `FindingService`, `FindingSpecs`, `findings.js` | 15 tests: filter/sort/pagination/detail/auth; 119 total pass | None |
 | **03.1** | Phase 3 | Normalized event model finalised | **PENDING** | 02.5 | `logs/CloudLog`, `EventCategory` | Mapper coverage, query tests | None |
 | **03.2** | Phase 3 | Anomaly rules | **PENDING** | 03.1 | `detection/rules/ANOM*`, `WindowUtils` | Unit positive/negative/boundary | None |
 | **03.3** | Phase 3 | Intrusion rules | **PENDING** | 03.2 | `detection/rules/INTR*`, seed data | Scenarios A-F unit tests | None |
@@ -41,8 +41,8 @@
 
 ## Phase Gates Summary
 - **Phase 0 Gate:** Completed. Environment verified (JDK 26 targeting 17, Maven mvnd 3.9.16, Git 2.56.1, MySQL 8 reachable, Python 3.14, Graphify 0.9.122). Baseline planning documentation and Git repository initialized.
-- **Phase 1 Gate:** Pending completion of Task 01.5.
-- **Phase 2 Gate:** Pending completion of Task 02.5.
+- **Phase 1 Gate:** Completed. Full test suite passing (36 tests, 0 failures). Backend scaffold, entities, persistence roundtrips, Spring Security authentication/lockout/CSRF, responsive frontend shell, and authenticated client connection verified.
+- **Phase 2 Gate:** Completed. Tasks 02.1–02.5 done. 119 tests, 0 failures. CSPM (8 checks), NIST CSF 2.0 checklist (22 controls), unified Findings API, frontend pages for Logs/CSPM/Compliance/Findings all working.
 - **Phase 3 Gate:** Pending completion of Task 03.5.
 - **Phase 4 Gate:** Pending completion of Task 04.5.
 - **Phase 5 Gate:** Pending completion of Task 05.5.

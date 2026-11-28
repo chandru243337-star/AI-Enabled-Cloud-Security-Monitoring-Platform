@@ -4,12 +4,13 @@ This document is the hand-maintained navigation index tracking modules, key clas
 
 | Module | Package Path (`com.cloudsec.monitor.`) | Key Classes | Endpoints | Tables | Tests | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Common** | `common` | `ApiError`, `PageResponse`, `SafeText`, `HashUtils`, `IpUtils`, `GlobalExceptionHandler` | N/A | None | Unit tests | Planned (01.1) |
-| **Config** | `config` | `SecurityConfig`, `WebConfig`, `AppProperties`, `DataSeeder` | N/A | None | Security tests | Planned (01.1, 01.3) |
-| **Health** | `health` | `HealthController` | `GET /api/health` | None | MockMvc health test | Planned (01.1) |
-| **Auth** | `auth` | `AuthController`, `AuthService`, `UserEntity`, `UserRepository`, `LoginAttemptTracker` | `POST /api/auth/login`, `POST /api/auth/register`, `POST /api/auth/logout`, `GET /api/auth/me` | `users` | MockMvc auth/CSRF/lockout | Planned (01.3) |
+| **Common** | `common` | `ApiError`, `PageResponse`, `SafeText`, `HashUtils`, `IpUtils`, `GlobalExceptionHandler` | N/A | None | Unit tests (16 tests) | Complete (01.1) |
+| **Config** | `config` | `SecurityConfig`, `WebConfig`, `AppProperties`, `DataSeeder` | N/A | None | Security tests | Complete (01.1, 01.3) |
+| **Health** | `health` | `HealthController` | `GET /api/health` | None | MockMvc health & static tests (2 tests) | Complete (01.1, 01.5) |
+| **Auth** | `auth` | `AuthController`, `AuthService`, `UserEntity`, `UserRepository`, `LoginAttemptTracker` | `POST /api/auth/login`, `POST /api/auth/register`, `POST /api/auth/logout`, `GET /api/auth/me` | `users` | MockMvc auth/CSRF/lockout (10 tests) | Complete (01.3) |
+| **Persistence** | `persistence` / entities | All JPA entities, repositories, constraints | N/A | `users`, `cloud_logs`, `log_uploads`, `findings`, `alerts`, `incidents`, `response_actions`, etc. | DataJpaTest roundtrips & uniqueness (8 tests) | Complete (01.2) |
 | **Audit** | `audit` | `AuditLog`, `AuditRepository`, `AuditService`, `AuditController` | `GET /api/audit` | `audit_logs` | Audit query tests | Planned (01.3) |
-| **Logs** | `logs` | `LogController`, `LogIngestionService`, `CloudTrailParser`, `VpcFlowParser`, `EventMapper`, `CloudLog`, `LogUpload` | `POST /api/logs/upload`, `GET /api/logs`, `GET /api/logs/{id}`, `GET /api/logs/uploads` | `cloud_logs`, `log_uploads` | Upload validation, parser unit tests | Planned (02.1, 02.2) |
+| **Logs** | `logs` | `LogController`, `LogIngestionService`, `CloudTrailParser`, `VpcFlowParser`, `EventMapper`, `LogSpecs`, `CloudLog`, `LogUpload` | `POST /api/logs/upload`, `GET /api/logs`, `GET /api/logs/{id}`, `GET /api/logs/uploads` | `cloud_logs`, `log_uploads` | Upload validation, parser/mapper, query filters (22 tests) | Complete (02.1, 02.2) |
 | **CSPM** | `cspm` | `CspmController`, `CspmService`, `ConfigResource`, `CspmCheck` | `POST /api/cspm/scan`, `GET /api/cspm/findings`, `GET /api/cspm/resources` | `config_resources`, `findings` | 8 checks unit tests | Planned (02.3) |
 | **Compliance** | `compliance` | `ComplianceController`, `ComplianceService`, `NistControl`, `NistControlRepository` | `GET /api/compliance/frameworks/nist-csf-2.0`, `PUT /api/compliance/controls/{id}` | `nist_controls` | Scoring & persistence tests | Planned (02.4) |
 | **Findings** | `findings` | `FindingsController`, `Finding`, `FindingRepository` | `GET /api/findings`, `GET /api/findings/{id}` | `findings` | Filter, sort, pagination | Planned (02.5) |

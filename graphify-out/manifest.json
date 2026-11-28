@@ -1,0 +1,574 @@
+{
+  "backend/mvnw": {
+    "mtime": 1757317868.0,
+    "seen": 1795888364.2863007,
+    "ast_hash": "ab50dd89da7da2346b28003352eeeeeb",
+    "semantic_hash": "ab50dd89da7da2346b28003352eeeeeb"
+  },
+  "backend/pom.xml": {
+    "mtime": 1795848161.1638222,
+    "seen": 1795888364.286675,
+    "ast_hash": "7ed9ea63828bbf09494e6692c260646e",
+    "semantic_hash": "7ed9ea63828bbf09494e6692c260646e"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/MonitorApplication.java": {
+    "mtime": 1795848178.769747,
+    "seen": 1795888364.286981,
+    "ast_hash": "097407232ec382f1a24d83ab6180c293",
+    "semantic_hash": "097407232ec382f1a24d83ab6180c293"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/alerts/Alert.java": {
+    "mtime": 1795849228.7079318,
+    "seen": 1795888364.28732,
+    "ast_hash": "e14a989881b687d6f21f6a3582157165",
+    "semantic_hash": "e14a989881b687d6f21f6a3582157165"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/alerts/AlertRepository.java": {
+    "mtime": 1795849228.745758,
+    "seen": 1795888364.2876356,
+    "ast_hash": "3098d02ec36a054368a6ef5c9c5a840b",
+    "semantic_hash": "3098d02ec36a054368a6ef5c9c5a840b"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/audit/AuditLog.java": {
+    "mtime": 1795849106.335444,
+    "seen": 1795888364.287994,
+    "ast_hash": "00c15df80728bdb28ed2394f42f86738",
+    "semantic_hash": "00c15df80728bdb28ed2394f42f86738"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/audit/AuditRepository.java": {
+    "mtime": 1795849106.3614857,
+    "seen": 1795888364.2882743,
+    "ast_hash": "96db0a9af16f54b3bd4b9ee804b2447a",
+    "semantic_hash": "96db0a9af16f54b3bd4b9ee804b2447a"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/auth/AuditService.java": {
+    "mtime": 1795849405.4569547,
+    "seen": 1795888364.288539,
+    "ast_hash": "00886af5d67dd7b8842328c3fe0b45e6",
+    "semantic_hash": "00886af5d67dd7b8842328c3fe0b45e6"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/auth/AuthController.java": {
+    "mtime": 1795849451.123686,
+    "seen": 1795888364.288869,
+    "ast_hash": "0becc14f928e0901f768189f8aaa0be7",
+    "semantic_hash": "0becc14f928e0901f768189f8aaa0be7"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/auth/AuthService.java": {
+    "mtime": 1795849428.4947345,
+    "seen": 1795888364.289179,
+    "ast_hash": "6078144ae9376df6907f4623ddda01ae",
+    "semantic_hash": "6078144ae9376df6907f4623ddda01ae"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/auth/LoginAttemptTracker.java": {
+    "mtime": 1795849405.4998312,
+    "seen": 1795888364.289485,
+    "ast_hash": "4b62cc4532561f307cf200b1ca70d88c",
+    "semantic_hash": "4b62cc4532561f307cf200b1ca70d88c"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/auth/UserEntity.java": {
+    "mtime": 1795849089.9852526,
+    "seen": 1795888364.2897725,
+    "ast_hash": "63d3037775703c119a7fe90f2270a99a",
+    "semantic_hash": "63d3037775703c119a7fe90f2270a99a"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/auth/UserRepository.java": {
+    "mtime": 1795849106.314478,
+    "seen": 1795888364.2900763,
+    "ast_hash": "9f05a7dfe02abe454513244adeca28f1",
+    "semantic_hash": "9f05a7dfe02abe454513244adeca28f1"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/auth/dto/LoginRequest.java": {
+    "mtime": 1795849415.2232852,
+    "seen": 1795888364.2903745,
+    "ast_hash": "9468aa48549a88ea4fdc4f11a911fa74",
+    "semantic_hash": "9468aa48549a88ea4fdc4f11a911fa74"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/auth/dto/RegisterRequest.java": {
+    "mtime": 1795849415.175108,
+    "seen": 1795888364.2906766,
+    "ast_hash": "b73e2f9a6590546e0e3b6b0f5bf9dfdd",
+    "semantic_hash": "b73e2f9a6590546e0e3b6b0f5bf9dfdd"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/auth/dto/UserResponse.java": {
+    "mtime": 1795849415.2729168,
+    "seen": 1795888364.2909894,
+    "ast_hash": "927e27c127f1fbeaca8816a34c20c32f",
+    "semantic_hash": "927e27c127f1fbeaca8816a34c20c32f"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/common/AlertStatus.java": {
+    "mtime": 1795848192.3945022,
+    "seen": 1795888364.2912564,
+    "ast_hash": "2687a006708263959bfe8c3c108f1f6c",
+    "semantic_hash": "2687a006708263959bfe8c3c108f1f6c"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/common/ApiError.java": {
+    "mtime": 1795848192.4774878,
+    "seen": 1795888364.2915568,
+    "ast_hash": "f2b5ab85eca98a1c7c35bede8fd70ea8",
+    "semantic_hash": "f2b5ab85eca98a1c7c35bede8fd70ea8"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/common/EventCategory.java": {
+    "mtime": 1795848185.3144045,
+    "seen": 1795888364.2919917,
+    "ast_hash": "139b85a3a273afea7c485765153e0bdc",
+    "semantic_hash": "139b85a3a273afea7c485765153e0bdc"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/common/GlobalExceptionHandler.java": {
+    "mtime": 1795848212.7002258,
+    "seen": 1795888364.2924392,
+    "ast_hash": "dc4d94c9304a2a9b242ddb367ddd47c9",
+    "semantic_hash": "dc4d94c9304a2a9b242ddb367ddd47c9"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/common/HashUtils.java": {
+    "mtime": 1795848212.6511898,
+    "seen": 1795888364.2927642,
+    "ast_hash": "820bdee7d644fc5bdc3cda64eea36d12",
+    "semantic_hash": "820bdee7d644fc5bdc3cda64eea36d12"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/common/IncidentStatus.java": {
+    "mtime": 1795848192.4453225,
+    "seen": 1795888364.2930117,
+    "ast_hash": "c555da42777f08071196341fe3784bec",
+    "semantic_hash": "c555da42777f08071196341fe3784bec"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/common/IpUtils.java": {
+    "mtime": 1795848212.6121147,
+    "seen": 1795888364.2932692,
+    "ast_hash": "f646f6bb1709de4e337a1f0811d95450",
+    "semantic_hash": "f646f6bb1709de4e337a1f0811d95450"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/common/Outcome.java": {
+    "mtime": 1795848185.282912,
+    "seen": 1795888364.29351,
+    "ast_hash": "c8ff3325abc83c6af6114f6fa6b1f1a4",
+    "semantic_hash": "c8ff3325abc83c6af6114f6fa6b1f1a4"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/common/PageResponse.java": {
+    "mtime": 1795848192.5068665,
+    "seen": 1795888364.2937603,
+    "ast_hash": "0dc0b59fbeaaaa4c6af17eae98cc5ff1",
+    "semantic_hash": "0dc0b59fbeaaaa4c6af17eae98cc5ff1"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/common/Provenance.java": {
+    "mtime": 1795848185.253474,
+    "seen": 1795888364.2940083,
+    "ast_hash": "caec78dc772fba1fd15fd120e588d828",
+    "semantic_hash": "caec78dc772fba1fd15fd120e588d828"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/common/SafeText.java": {
+    "mtime": 1795848212.5839355,
+    "seen": 1795888364.2942648,
+    "ast_hash": "b6e0e7f241096f38661aef4dde6b6b85",
+    "semantic_hash": "b6e0e7f241096f38661aef4dde6b6b85"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/common/Severity.java": {
+    "mtime": 1795848185.223106,
+    "seen": 1795888364.2945113,
+    "ast_hash": "7a35d47593a4357c4815c67bb72052c0",
+    "semantic_hash": "7a35d47593a4357c4815c67bb72052c0"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/compliance/ComplianceController.java": {
+    "mtime": 1795887889.3178856,
+    "seen": 1795888364.2947664,
+    "ast_hash": "51a29104adc6ca1c274048b73c9c9deb",
+    "semantic_hash": "51a29104adc6ca1c274048b73c9c9deb"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/compliance/ComplianceService.java": {
+    "mtime": 1795887887.441851,
+    "seen": 1795888364.29508,
+    "ast_hash": "18c57bc510dc8361b4af51586d0f505d",
+    "semantic_hash": "18c57bc510dc8361b4af51586d0f505d"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/compliance/NistControl.java": {
+    "mtime": 1795849272.7212276,
+    "seen": 1795888364.2954657,
+    "ast_hash": "a1a587e5e6fc9e676a39213402bde2e2",
+    "semantic_hash": "a1a587e5e6fc9e676a39213402bde2e2"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/compliance/NistControlRepository.java": {
+    "mtime": 1795887885.5064003,
+    "seen": 1795888364.2957428,
+    "ast_hash": "0f25cc9704b29597619b228109d705bb",
+    "semantic_hash": "0f25cc9704b29597619b228109d705bb"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/config/AppProperties.java": {
+    "mtime": 1795848228.2382412,
+    "seen": 1795888364.2959726,
+    "ast_hash": "46f6afed63ec4856166ed5897d5ee826",
+    "semantic_hash": "46f6afed63ec4856166ed5897d5ee826"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/config/AppUserDetailsService.java": {
+    "mtime": 1795849474.5211391,
+    "seen": 1795888364.2961538,
+    "ast_hash": "8a2e2d1276ac15d90bdb020a86fec1f5",
+    "semantic_hash": "8a2e2d1276ac15d90bdb020a86fec1f5"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/config/DataSeeder.java": {
+    "mtime": 1795849474.4713109,
+    "seen": 1795888364.296343,
+    "ast_hash": "c84cac53e899746dbc88c5b7645f7286",
+    "semantic_hash": "c84cac53e899746dbc88c5b7645f7286"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/config/SecurityConfig.java": {
+    "mtime": 1795849744.6287048,
+    "seen": 1795888364.2965732,
+    "ast_hash": "5c2a2b9b8e844d3054105b6754eaeabb",
+    "semantic_hash": "5c2a2b9b8e844d3054105b6754eaeabb"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/config/WebConfig.java": {
+    "mtime": 1795848228.289225,
+    "seen": 1795888364.2968848,
+    "ast_hash": "86efc4b7cab6488177099369f4f7739c",
+    "semantic_hash": "86efc4b7cab6488177099369f4f7739c"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/correlation/SecurityEvent.java": {
+    "mtime": 1795849213.0833437,
+    "seen": 1795888364.2971797,
+    "ast_hash": "fc82ebb593f0c40e62ad5ddb87475b03",
+    "semantic_hash": "fc82ebb593f0c40e62ad5ddb87475b03"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/correlation/SecurityEventRepository.java": {
+    "mtime": 1795849213.122952,
+    "seen": 1795888364.2975228,
+    "ast_hash": "657ca1feb29b01e507796348bd0bd656",
+    "semantic_hash": "657ca1feb29b01e507796348bd0bd656"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/cspm/ConfigResource.java": {
+    "mtime": 1795849154.6146295,
+    "seen": 1795888364.2978618,
+    "ast_hash": "476be02eb27b2fb93ff71cfae2e64bd0",
+    "semantic_hash": "476be02eb27b2fb93ff71cfae2e64bd0"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/cspm/ConfigResourceRepository.java": {
+    "mtime": 1795849172.622871,
+    "seen": 1795888364.2981815,
+    "ast_hash": "77396e8e8d59c842b25f63e58b46af4a",
+    "semantic_hash": "77396e8e8d59c842b25f63e58b46af4a"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/cspm/CspmController.java": {
+    "mtime": 1795870160.3908837,
+    "seen": 1795888364.2985218,
+    "ast_hash": "697d5d6ccd37dc468e75d387442c400f",
+    "semantic_hash": "697d5d6ccd37dc468e75d387442c400f"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/cspm/CspmService.java": {
+    "mtime": 1795870142.315497,
+    "seen": 1795888364.2988596,
+    "ast_hash": "c54cf11a21410ee4713f3b7e2d343350",
+    "semantic_hash": "c54cf11a21410ee4713f3b7e2d343350"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/cspm/checks/Cspm001S3PublicCheck.java": {
+    "mtime": 1795870040.905109,
+    "seen": 1795888364.2991614,
+    "ast_hash": "0948cb3fdf50e1ce02b49281e985878f",
+    "semantic_hash": "0948cb3fdf50e1ce02b49281e985878f"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/cspm/checks/Cspm002EncryptionDisabledCheck.java": {
+    "mtime": 1795870053.0484538,
+    "seen": 1795888364.2994845,
+    "ast_hash": "d5d2faff23db09417839066f70dcf162",
+    "semantic_hash": "d5d2faff23db09417839066f70dcf162"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/cspm/checks/Cspm003OpenIngressCheck.java": {
+    "mtime": 1795870055.5790222,
+    "seen": 1795888364.2998285,
+    "ast_hash": "e244e29d4fb71c37eb9e7fd6c4df42eb",
+    "semantic_hash": "e244e29d4fb71c37eb9e7fd6c4df42eb"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/cspm/checks/Cspm004WildcardIamCheck.java": {
+    "mtime": 1795870059.5789611,
+    "seen": 1795888364.3001497,
+    "ast_hash": "7578a5c22cf2fae3d036c81c41a821ad",
+    "semantic_hash": "7578a5c22cf2fae3d036c81c41a821ad"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/cspm/checks/Cspm005CloudTrailLoggingCheck.java": {
+    "mtime": 1795870062.5420651,
+    "seen": 1795888364.300479,
+    "ast_hash": "6d4b54f631c5a3ad398f038f026dcf90",
+    "semantic_hash": "6d4b54f631c5a3ad398f038f026dcf90"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/cspm/checks/Cspm006RdsPublicCheck.java": {
+    "mtime": 1795870065.512482,
+    "seen": 1795888364.3007977,
+    "ast_hash": "0c681a537f68225ce485d4002034baf6",
+    "semantic_hash": "0c681a537f68225ce485d4002034baf6"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/cspm/checks/Cspm007IamMfaCheck.java": {
+    "mtime": 1795870070.2225916,
+    "seen": 1795888364.3010757,
+    "ast_hash": "f29388243efa2c7fb9d8a0c9f270a054",
+    "semantic_hash": "f29388243efa2c7fb9d8a0c9f270a054"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/cspm/checks/Cspm008S3AccessLoggingCheck.java": {
+    "mtime": 1795870076.379713,
+    "seen": 1795888364.3013422,
+    "ast_hash": "c357ec1fe6afb692b00da5a70dae49ba",
+    "semantic_hash": "c357ec1fe6afb692b00da5a70dae49ba"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/cspm/checks/CspmCheck.java": {
+    "mtime": 1795870007.562417,
+    "seen": 1795888364.3016198,
+    "ast_hash": "f5927e47473db2b2c020b68bb74d8252",
+    "semantic_hash": "f5927e47473db2b2c020b68bb74d8252"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/cspm/checks/CspmFindingBuilder.java": {
+    "mtime": 1795870009.6917317,
+    "seen": 1795888364.301881,
+    "ast_hash": "dda6a38790551e3b27b2a877db017f31",
+    "semantic_hash": "dda6a38790551e3b27b2a877db017f31"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/detection/DetectionRule.java": {
+    "mtime": 1795849172.667586,
+    "seen": 1795888364.3021784,
+    "ast_hash": "f1072676d0853d4a1d43caaf3615320a",
+    "semantic_hash": "f1072676d0853d4a1d43caaf3615320a"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/detection/DetectionRuleRepository.java": {
+    "mtime": 1795849193.986447,
+    "seen": 1795888364.3024688,
+    "ast_hash": "5ecd92ee727e74dce5252b2177dff181",
+    "semantic_hash": "5ecd92ee727e74dce5252b2177dff181"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/detection/DetectionRun.java": {
+    "mtime": 1795849172.719337,
+    "seen": 1795888364.3027596,
+    "ast_hash": "b0a8e293f517aedf3923c42e2f05a047",
+    "semantic_hash": "b0a8e293f517aedf3923c42e2f05a047"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/detection/DetectionRunRepository.java": {
+    "mtime": 1795849194.0303106,
+    "seen": 1795888364.3030906,
+    "ast_hash": "02e103ac9e14d3ac676269f2e90d9eeb",
+    "semantic_hash": "02e103ac9e14d3ac676269f2e90d9eeb"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/findings/Finding.java": {
+    "mtime": 1795849194.068066,
+    "seen": 1795888364.3034046,
+    "ast_hash": "9c328d596b37992be4b35cf12c9a00a9",
+    "semantic_hash": "9c328d596b37992be4b35cf12c9a00a9"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/findings/FindingController.java": {
+    "mtime": 1795888134.0858462,
+    "seen": 1795888364.3037477,
+    "ast_hash": "fbe97b9ffe59adba81a0836f815f7065",
+    "semantic_hash": "fbe97b9ffe59adba81a0836f815f7065"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/findings/FindingRepository.java": {
+    "mtime": 1795870005.1770508,
+    "seen": 1795888364.3042006,
+    "ast_hash": "21a644bb74aa532f584d0c48c633d185",
+    "semantic_hash": "21a644bb74aa532f584d0c48c633d185"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/findings/FindingService.java": {
+    "mtime": 1795888134.031481,
+    "seen": 1795888364.3046029,
+    "ast_hash": "9655d9d9735631a528cda479a614294b",
+    "semantic_hash": "9655d9d9735631a528cda479a614294b"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/findings/FindingSpecs.java": {
+    "mtime": 1795888133.939682,
+    "seen": 1795888364.3048644,
+    "ast_hash": "732e2ed862179f63571cc2759ae9c29c",
+    "semantic_hash": "732e2ed862179f63571cc2759ae9c29c"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/health/HealthController.java": {
+    "mtime": 1795848228.3563952,
+    "seen": 1795888364.3050838,
+    "ast_hash": "c0d2c391b156339e364812dc863b4b7b",
+    "semantic_hash": "c0d2c391b156339e364812dc863b4b7b"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/incidents/Incident.java": {
+    "mtime": 1795849247.3779664,
+    "seen": 1795888364.3053024,
+    "ast_hash": "926f24cffd3174d72a4f3eb1d48a8fef",
+    "semantic_hash": "926f24cffd3174d72a4f3eb1d48a8fef"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/incidents/IncidentRepository.java": {
+    "mtime": 1795849247.4734552,
+    "seen": 1795888364.305558,
+    "ast_hash": "1d4db20e3ec58f9bedb9a457fcdc359f",
+    "semantic_hash": "1d4db20e3ec58f9bedb9a457fcdc359f"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/incidents/IncidentTimelineEntry.java": {
+    "mtime": 1795849247.4347062,
+    "seen": 1795888364.3058412,
+    "ast_hash": "2ee5e4d06dcfe685a09e3d5ed771abce",
+    "semantic_hash": "2ee5e4d06dcfe685a09e3d5ed771abce"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/incidents/IncidentTimelineRepository.java": {
+    "mtime": 1795849247.5163295,
+    "seen": 1795888364.3060677,
+    "ast_hash": "f97d3275f7280f5c00d6176b7ee05f61",
+    "semantic_hash": "f97d3275f7280f5c00d6176b7ee05f61"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/response/ResponseAction.java": {
+    "mtime": 1795849272.639183,
+    "seen": 1795888364.3062735,
+    "ast_hash": "62e672175f41dff0dc5112374d674094",
+    "semantic_hash": "62e672175f41dff0dc5112374d674094"
+  },
+  "backend/src/main/java/com/cloudsec/monitor/response/ResponseActionRepository.java": {
+    "mtime": 1795849272.6838217,
+    "seen": 1795888364.3065746,
+    "ast_hash": "dd12440766b3026659f9f81cccf53190",
+    "semantic_hash": "dd12440766b3026659f9f81cccf53190"
+  },
+  "backend/src/main/resources/application-dev.yml": {
+    "mtime": 1795848171.54704,
+    "seen": 1795888364.3068914,
+    "ast_hash": "904b8e5296f0652fbf8026768bb1e7c9",
+    "semantic_hash": "904b8e5296f0652fbf8026768bb1e7c9"
+  },
+  "backend/src/main/resources/application.yml": {
+    "mtime": 1795848171.5116763,
+    "seen": 1795888364.307199,
+    "ast_hash": "7e114f112f1b9e7aa4e3b8cf74f317c6",
+    "semantic_hash": "7e114f112f1b9e7aa4e3b8cf74f317c6"
+  },
+  "backend/src/main/resources/seed/nist-csf-2.0-checklist.json": {
+    "mtime": 1795871568.8620634,
+    "seen": 1795888364.3074784,
+    "ast_hash": "8e439b328599befaacbceabb2be7aaab",
+    "semantic_hash": "8e439b328599befaacbceabb2be7aaab",
+    "ast_empty": true
+  },
+  "backend/src/main/resources/static/assets/css/app.css": {
+    "mtime": 1795849906.8746405,
+    "seen": 1795888364.307484,
+    "ast_hash": "a6d3ad5b8d6163b2e01da1e408398592",
+    "semantic_hash": "a6d3ad5b8d6163b2e01da1e408398592",
+    "ast_empty": true
+  },
+  "backend/src/main/resources/static/assets/js/api.js": {
+    "mtime": 1795849932.4809928,
+    "seen": 1795888364.3074884,
+    "ast_hash": "57c6d1b10576a40fad43772a5b1cc213",
+    "semantic_hash": "57c6d1b10576a40fad43772a5b1cc213"
+  },
+  "backend/src/main/resources/static/assets/js/auth.js": {
+    "mtime": 1795849932.5424116,
+    "seen": 1795888364.307765,
+    "ast_hash": "a7acf6a3c6d480fa2006d4628d26b085",
+    "semantic_hash": "a7acf6a3c6d480fa2006d4628d26b085"
+  },
+  "backend/src/main/resources/static/assets/js/pages/compliance.js": {
+    "mtime": 1795887891.2597933,
+    "seen": 1795888364.308063,
+    "ast_hash": "313f2824ae6cd98cdcf38c8957e4160f",
+    "semantic_hash": "313f2824ae6cd98cdcf38c8957e4160f"
+  },
+  "backend/src/main/resources/static/assets/js/pages/cspm.js": {
+    "mtime": 1795870169.860828,
+    "seen": 1795888364.3083632,
+    "ast_hash": "f47436b7434ee0c065a660bf77c17420",
+    "semantic_hash": "f47436b7434ee0c065a660bf77c17420"
+  },
+  "backend/src/main/resources/static/assets/js/pages/findings.js": {
+    "mtime": 1795888178.8862357,
+    "seen": 1795888364.3086715,
+    "ast_hash": "525134db42c31a5a5b8cad3262444129",
+    "semantic_hash": "525134db42c31a5a5b8cad3262444129"
+  },
+  "backend/src/main/resources/static/assets/js/pages/login.js": {
+    "mtime": 1795849955.6175292,
+    "seen": 1795888364.3089697,
+    "ast_hash": "7f5661e2bb0caa2670425342918910eb",
+    "semantic_hash": "7f5661e2bb0caa2670425342918910eb"
+  },
+  "backend/src/main/resources/static/assets/js/pages/logs.js": {
+    "mtime": 1795869805.6845706,
+    "seen": 1795888364.3092709,
+    "ast_hash": "6b7f4444d82145153e98d7175e80d23e",
+    "semantic_hash": "6b7f4444d82145153e98d7175e80d23e"
+  },
+  "backend/src/main/resources/static/assets/js/pages/placeholder.js": {
+    "mtime": 1795849955.5641353,
+    "seen": 1795888364.3095787,
+    "ast_hash": "54a6c60d32dc300f49458ec8d62d7014",
+    "semantic_hash": "54a6c60d32dc300f49458ec8d62d7014"
+  },
+  "backend/src/main/resources/static/assets/js/pages/register.js": {
+    "mtime": 1795849955.6676292,
+    "seen": 1795888364.309916,
+    "ast_hash": "4b43bce1f693ce0faf68272456d48912",
+    "semantic_hash": "4b43bce1f693ce0faf68272456d48912"
+  },
+  "backend/src/main/resources/static/assets/js/router.js": {
+    "mtime": 1795888221.2059672,
+    "seen": 1795888364.3102405,
+    "ast_hash": "e55b30412107dc096fd571bb4e45c746",
+    "semantic_hash": "e55b30412107dc096fd571bb4e45c746"
+  },
+  "backend/src/main/resources/static/assets/js/ui.js": {
+    "mtime": 1795849932.4263287,
+    "seen": 1795888364.31055,
+    "ast_hash": "4c08899c240b35c41130bc83ca24c8da",
+    "semantic_hash": "4c08899c240b35c41130bc83ca24c8da"
+  },
+  "backend/src/test/java/com/cloudsec/monitor/auth/AuthControllerTest.java": {
+    "mtime": 1795849780.784068,
+    "seen": 1795888364.3108268,
+    "ast_hash": "ba8c396e5c722b5d750be1f098377fb4",
+    "semantic_hash": "ba8c396e5c722b5d750be1f098377fb4"
+  },
+  "backend/src/test/java/com/cloudsec/monitor/common/HashUtilsTest.java": {
+    "mtime": 1795855709.054763,
+    "seen": 1795888364.311145,
+    "ast_hash": "6fe01034c54c321c4d1708d3347e42c9",
+    "semantic_hash": "6fe01034c54c321c4d1708d3347e42c9"
+  },
+  "backend/src/test/java/com/cloudsec/monitor/common/IpUtilsTest.java": {
+    "mtime": 1795848970.7512817,
+    "seen": 1795888364.3113933,
+    "ast_hash": "a993a4b32d3dade01eff84deaa1acd10",
+    "semantic_hash": "a993a4b32d3dade01eff84deaa1acd10"
+  },
+  "backend/src/test/java/com/cloudsec/monitor/common/SafeTextTest.java": {
+    "mtime": 1795848970.7744188,
+    "seen": 1795888364.3115802,
+    "ast_hash": "1685f5186e9c05693c01d6de38c2edb3",
+    "semantic_hash": "1685f5186e9c05693c01d6de38c2edb3"
+  },
+  "backend/src/test/java/com/cloudsec/monitor/compliance/ComplianceTest.java": {
+    "mtime": 1795888054.0680652,
+    "seen": 1795888364.3117745,
+    "ast_hash": "2c9e14bb398d01e701f1273ae06e3434",
+    "semantic_hash": "2c9e14bb398d01e701f1273ae06e3434"
+  },
+  "backend/src/test/java/com/cloudsec/monitor/cspm/CspmChecksTest.java": {
+    "mtime": 1795870705.7273004,
+    "seen": 1795888364.3119667,
+    "ast_hash": "4392ee93e50f02fd333ab3e27cac816c",
+    "semantic_hash": "4392ee93e50f02fd333ab3e27cac816c"
+  },
+  "backend/src/test/java/com/cloudsec/monitor/cspm/CspmIntegrationTest.java": {
+    "mtime": 1795870900.4898596,
+    "seen": 1795888364.3121645,
+    "ast_hash": "2812c874b4859d031707ff8ca2a89925",
+    "semantic_hash": "2812c874b4859d031707ff8ca2a89925"
+  },
+  "backend/src/test/java/com/cloudsec/monitor/findings/FindingApiTest.java": {
+    "mtime": 1795888209.8055735,
+    "seen": 1795888364.3123403,
+    "ast_hash": "ce2f9233ba4b73354d07442bcf90ab88",
+    "semantic_hash": "ce2f9233ba4b73354d07442bcf90ab88"
+  },
+  "backend/src/test/java/com/cloudsec/monitor/health/HealthControllerTest.java": {
+    "mtime": 1795855528.235418,
+    "seen": 1795888364.3125215,
+    "ast_hash": "a20627d599b538875600083a670d99b4",
+    "semantic_hash": "a20627d599b538875600083a670d99b4"
+  },
+  "backend/src/test/java/com/cloudsec/monitor/persistence/PersistenceRoundTripTest.java": {
+    "mtime": 1795849308.2544582,
+    "seen": 1795888364.3126993,
+    "ast_hash": "e116b226b67260e7aae6449ed249c7fc",
+    "semantic_hash": "e116b226b67260e7aae6449ed249c7fc"
+  },
+  "backend/src/test/resources/application-test.yml": {
+    "mtime": 1795848171.582398,
+    "seen": 1795888364.3128877,
+    "ast_hash": "2c3d6dabeee79b340d3474b798f3dba2",
+    "semantic_hash": "2c3d6dabeee79b340d3474b798f3dba2"
+  }
+}

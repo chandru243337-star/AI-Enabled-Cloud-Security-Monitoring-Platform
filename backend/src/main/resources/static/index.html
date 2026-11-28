@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Security Monitor</title>
+    <!-- Pinned Bootstrap 5.3.3 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+    <!-- Top System Notice Banner -->
+    <div id="provenance-banner" class="alert alert-warning m-0 py-1 px-3 text-center border-0 rounded-0 small fw-semibold">
+        <span class="badge bg-warning text-dark me-2">PROTOTYPE NOTICE</span>
+        Rule-Based Threat Detection &amp; Near-Real-Time Log Analysis Platform &mdash;
+        <span class="badge bg-secondary">SAMPLE / SIMULATED DATA</span>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="navbar navbar-dark sticky-top bg-dark flex-md-nowrap p-2 shadow border-bottom border-secondary">
+        <a class="navbar-brand col-md-3 col-lg-2 me-0 px-3 fs-6 fw-bold" href="#/dashboard">
+            🛡️ Cloud Security Monitor
+        </a>
+        <div class="d-flex align-items-center gap-2 me-3">
+            <span id="health-indicator" class="badge bg-secondary">System: Checking...</span>
+            <span id="user-display" class="small text-light d-none">
+                <span id="current-username" class="fw-semibold"></span>
+                <span id="current-role-badge" class="badge bg-info text-dark ms-1">USER</span>
+            </span>
+            <button id="btn-logout" class="btn btn-sm btn-outline-danger d-none">Sign Out</button>
+            <div id="auth-buttons" class="d-flex gap-2">
+                <a href="#/login" class="btn btn-sm btn-outline-primary">Sign In</a>
+                <a href="#/register" class="btn btn-sm btn-primary">Register</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar Navigation -->
+            <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-body-tertiary sidebar collapse p-0 border-end border-secondary min-vh-100">
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column gap-1 px-2" id="nav-links">
+                        <li class="nav-item">
+                            <a class="nav-link py-2 px-3 rounded" href="#/dashboard" data-route="dashboard">
+                                📊 Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link py-2 px-3 rounded" href="#/logs" data-route="logs">
+                                📜 Cloud Logs
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link py-2 px-3 rounded" href="#/cspm" data-route="cspm">
+                                ☁️ CSPM Checks
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link py-2 px-3 rounded" href="#/compliance" data-route="compliance">
+                                📋 NIST CSF 2.0
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link py-2 px-3 rounded" href="#/detection" data-route="detection">
+                                🔍 Threat Detection
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link py-2 px-3 rounded" href="#/network" data-route="network">
+                                🌐 Network Analysis
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link py-2 px-3 rounded" href="#/alerts" data-route="alerts">
+                                🚨 Security Alerts
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link py-2 px-3 rounded" href="#/incidents" data-route="incidents">
+                                📁 Incident Response
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link py-2 px-3 rounded" href="#/response" data-route="response">
+                                ⚡ Simulated Action
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link py-2 px-3 rounded" href="#/assistant" data-route="assistant">
+                                🤖 Security Assistant
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link py-2 px-3 rounded" href="#/reports" data-route="reports">
+                                📑 Audit &amp; Reports
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main Content Viewport -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+                <div id="app">
+                    <!-- Dynamic view content injected here safely -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modals & Toasts Containers -->
+    <div id="modal-container"></div>
+    <div id="toast-container" class="toast-container position-fixed bottom-0 end-0 p-3"></div>
+
+    <!-- Pinned Bootstrap JS & Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+    <!-- Main Module Script Entrypoint -->
+    <script type="module" src="assets/js/router.js"></script>
+</body>
+</html>

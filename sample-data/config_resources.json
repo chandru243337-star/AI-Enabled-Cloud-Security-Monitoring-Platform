@@ -1,0 +1,137 @@
+{
+  "resources": [
+    {
+      "resourceId": "csm-public-assets",
+      "resourceType": "S3_BUCKET",
+      "name": "csm-public-assets",
+      "region": "us-east-1",
+      "config": {
+        "blockPublicAccess": false,
+        "publicAcl": true,
+        "encryptionEnabled": false,
+        "accessLoggingEnabled": false
+      }
+    },
+    {
+      "resourceId": "csm-logs-archive",
+      "resourceType": "S3_BUCKET",
+      "name": "csm-logs-archive",
+      "region": "us-east-1",
+      "config": {
+        "blockPublicAccess": true,
+        "publicAcl": false,
+        "encryptionEnabled": true,
+        "accessLoggingEnabled": false
+      }
+    },
+    {
+      "resourceId": "csm-app-data",
+      "resourceType": "S3_BUCKET",
+      "name": "csm-app-data",
+      "region": "us-east-1",
+      "config": {
+        "blockPublicAccess": true,
+        "publicAcl": false,
+        "encryptionEnabled": true,
+        "accessLoggingEnabled": true
+      }
+    },
+    {
+      "resourceId": "sg-web-open",
+      "resourceType": "SECURITY_GROUP",
+      "name": "sg-web-open",
+      "region": "us-east-1",
+      "config": {
+        "ingressRules": [
+          { "protocol": "tcp", "fromPort": 22, "toPort": 22, "cidr": "0.0.0.0/0" }
+        ]
+      }
+    },
+    {
+      "resourceId": "sg-all-open",
+      "resourceType": "SECURITY_GROUP",
+      "name": "sg-all-open",
+      "region": "us-east-1",
+      "config": {
+        "ingressRules": [
+          { "protocol": "-1", "fromPort": 0, "toPort": 65535, "cidr": "0.0.0.0/0" }
+        ]
+      }
+    },
+    {
+      "resourceId": "sg-web-ok",
+      "resourceType": "SECURITY_GROUP",
+      "name": "sg-web-ok",
+      "region": "us-east-1",
+      "config": {
+        "ingressRules": [
+          { "protocol": "tcp", "fromPort": 443, "toPort": 443, "cidr": "0.0.0.0/0" }
+        ]
+      }
+    },
+    {
+      "resourceId": "AdminAllPolicy",
+      "resourceType": "IAM_POLICY",
+      "name": "AdminAllPolicy",
+      "region": "global",
+      "config": {
+        "statements": [
+          { "effect": "Allow", "actions": ["*"], "resources": ["*"] }
+        ]
+      }
+    },
+    {
+      "resourceId": "ReadOnlyOk",
+      "resourceType": "IAM_POLICY",
+      "name": "ReadOnlyOk",
+      "region": "global",
+      "config": {
+        "statements": [
+          { "effect": "Allow", "actions": ["s3:GetObject", "s3:ListBucket"], "resources": ["arn:aws:s3:::csm-app-data/*"] }
+        ]
+      }
+    },
+    {
+      "resourceId": "main-trail",
+      "resourceType": "CLOUDTRAIL",
+      "name": "main-trail",
+      "region": "us-east-1",
+      "config": {
+        "loggingEnabled": false,
+        "multiRegion": true
+      }
+    },
+    {
+      "resourceId": "db-public",
+      "resourceType": "RDS_INSTANCE",
+      "name": "db-public",
+      "region": "us-east-1",
+      "config": {
+        "publiclyAccessible": true,
+        "storageEncrypted": false
+      }
+    },
+    {
+      "resourceId": "contractor1",
+      "resourceType": "IAM_USER",
+      "name": "contractor1",
+      "region": "global",
+      "config": {
+        "consoleAccess": true,
+        "mfaEnabled": false,
+        "isAdmin": false
+      }
+    },
+    {
+      "resourceId": "admin-ok",
+      "resourceType": "IAM_USER",
+      "name": "admin-ok",
+      "region": "global",
+      "config": {
+        "consoleAccess": true,
+        "mfaEnabled": true,
+        "isAdmin": true
+      }
+    }
+  ]
+}
