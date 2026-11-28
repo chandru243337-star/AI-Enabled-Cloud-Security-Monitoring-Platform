@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: cloudsec-monitor
+  config:
+    import:
+      - optional:file:./.env[.properties]
+      - optional:file:../.env[.properties]
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        same-site: lax
+        secure: ${SESSION_COOKIE_SECURE:false}
+
+app:
+  name: "Cloud Security Monitor"
+  version: "1.0.0"
+  upload:
+    max-bytes: ${APP_UPLOAD_MAX_BYTES:5242880}
+    max-records: ${APP_UPLOAD_MAX_RECORDS:5000}
+  detection:
+    auto-run-after-upload: ${DETECTION_AUTO_RUN_AFTER_UPLOAD:true}
+  alerts:
+    min-severity: ${ALERTS_MIN_SEVERITY:LOW}
+  response:
+    safe-test-mode: ${RESPONSE_SAFE_TEST_MODE:true}
+  bootstrap:
+    admin:
+      username: ${APP_BOOTSTRAP_ADMIN_USERNAME:admin}
+      email: ${APP_BOOTSTRAP_ADMIN_EMAIL:admin@example.com}
+      password: ${APP_BOOTSTRAP_ADMIN_PASSWORD:AdminPass123!}
+  llm:
+    provider: ${LLM_PROVIDER:NONE}
+    api-key: ${LLM_API_KEY:}
+    model: ${LLM_MODEL:}
+    base-url: ${LLM_BASE_URL:}
+  aws:
+    enabled: ${AWS_INTEGRATION_ENABLED:false}
+    region: ${AWS_REGION:us-east-1}
+    profile: ${AWS_PROFILE:default}
