@@ -1,0 +1,32 @@
+# Environment variables and secrets
+.env
+.env.local
+*.env
+
+# Build outputs
+target/
+*.class
+*.jar
+*.war
+
+# Logs
+*.log
+logs/
+
+# IDE and Editor files
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.settings/
+.project
+.classpath
+
+# Graphify cache
+graphify-out/cache/
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store

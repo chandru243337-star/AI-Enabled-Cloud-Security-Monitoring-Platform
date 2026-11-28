@@ -1,0 +1,9 @@
+backend/target/
+.mvn/
+.git/
+node_modules/
+graphify-out/
+sample-data/
+docs/screenshots/
+*.log
+*.csv
