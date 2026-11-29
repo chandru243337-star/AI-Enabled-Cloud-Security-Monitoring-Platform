@@ -114,7 +114,7 @@ public class AlertService {
             }
         }
         if (q != null && !q.isBlank()) {
-            String pat = "%" + q.replace("%", "\\%").replace("_", "\\_").toLowerCase() + "%";
+            String pat = "%" + q.toLowerCase().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%";
             spec = spec.and((r, qry, cb) -> cb.like(cb.lower(r.get("title")), pat, '\\'));
         }
         return alertRepository.findAll(spec);

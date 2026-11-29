@@ -1,6 +1,5 @@
 package com.cloudsec.monitor.dashboard;
 
-import com.cloudsec.monitor.alerts.Alert;
 import com.cloudsec.monitor.alerts.AlertRepository;
 import com.cloudsec.monitor.common.AlertStatus;
 import com.cloudsec.monitor.common.IncidentStatus;
@@ -44,24 +43,23 @@ public class DashboardController {
     @GetMapping("/summary")
     public ResponseEntity<Map<String, Object>> getSummary() {
         long totalLogs = logRepository.count();
-        List<Finding> activeFindings = findingRepository.findAll().stream().filter(Finding::isActive).toList();
+        // Bug 22 fix: use repository count queries instead of loading all rows into memory
+        long activeFindings = findingRepository.countByActiveTrue();
+        List<Finding> activeFindingsList = findingRepository.findAllByActiveTrue();
         Map<String, Long> findingsBySeverity = new LinkedHashMap<>();
         for (Severity s : Severity.values()) {
-            long c = activeFindings.stream().filter(f -> f.getSeverity() == s).count();
+            long c = activeFindingsList.stream().filter(f -> f.getSeverity() == s).count();
             findingsBySeverity.put(s.name(), c);
         }
 
-        long openAlerts = alertRepository.findAll().stream()
-                .filter(a -> a.getStatus() != AlertStatus.RESOLVED && a.getStatus() != AlertStatus.FALSE_POSITIVE)
-                .count();
-        long openIncidents = incidentRepository.findAll().stream()
-                .filter(i -> i.getStatus() != IncidentStatus.CLOSED)
-                .count();
+        long openAlerts = alertRepository.countByStatusNotIn(
+                List.of(AlertStatus.RESOLVED, AlertStatus.FALSE_POSITIVE));
+        long openIncidents = incidentRepository.countByStatusNot(IncidentStatus.CLOSED);
         ComplianceService.ComplianceSummary comp = complianceService.getSummary();
 
         Map<String, Object> resp = new LinkedHashMap<>();
         resp.put("totalLogs", totalLogs);
-        resp.put("activeFindings", activeFindings.size());
+        resp.put("activeFindings", activeFindings);
         resp.put("findingsBySeverity", findingsBySeverity);
         resp.put("openAlerts", openAlerts);
         resp.put("openIncidents", openIncidents);

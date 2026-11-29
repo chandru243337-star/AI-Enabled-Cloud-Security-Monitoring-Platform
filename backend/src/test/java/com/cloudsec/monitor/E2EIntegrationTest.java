@@ -71,9 +71,11 @@ class E2EIntegrationTest {
                 .andExpect(jsonPath("$.findingsCreated", greaterThan(0)))
                 .andExpect(jsonPath("$.eventsCreated", greaterThan(0)));
 
-        // 3. Generate Alerts from correlated events
-        int alertsCreated = alertService.generateAlertsFromEvents();
-        org.assertj.core.api.Assertions.assertThat(alertsCreated).isGreaterThan(0);
+        // 3. Verify Alerts were generated during detection run (Bug 10 fix: generateAlertsFromEvents
+        //    is now called by DetectionRunService.runDetection(), so calling it again returns 0 for
+        //    already-existing alerts. Assert that alerts exist in the repository instead.)
+        long alertCount = alertRepository.count();
+        org.assertj.core.api.Assertions.assertThat(alertCount).isGreaterThan(0);
 
         Long firstAlertId = alertRepository.findAll().get(0).getId();
 

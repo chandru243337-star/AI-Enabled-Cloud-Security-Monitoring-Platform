@@ -4,6 +4,7 @@ import com.cloudsec.monitor.common.Provenance;
 import com.cloudsec.monitor.logs.CloudLog;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.slf4j.LoggerFactory;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
 
@@ -30,6 +31,8 @@ public class Intr006KnownIndicatorRule implements DetectionRuleEvaluator {
             List<String> list = new ObjectMapper().readValue(is, new TypeReference<>() {});
             return new HashSet<>(list);
         } catch (Exception e) {
+            LoggerFactory.getLogger(Intr006KnownIndicatorRule.class)
+                    .warn("Failed to load known_test_indicators.json, using hardcoded defaults", e);
             return Set.of("203.0.113.50", "203.0.113.77", "203.0.113.99", "198.51.100.200", "192.0.2.99");
         }
     }
@@ -41,24 +44,22 @@ public class Intr006KnownIndicatorRule implements DetectionRuleEvaluator {
 
     @Override
     public List<FindingDraft> evaluate(RuleContext ctx) {
-        // Key: indicatorIp|UTC-day -> list of matching logs
+        // Group by indicatorIp only
         Map<String, List<CloudLog>> grouped = new LinkedHashMap<>();
 
         for (CloudLog log : ctx.getLogs()) {
-            LocalDate day = log.getEventTime().atZone(ZoneOffset.UTC).toLocalDate();
             if (log.getSourceIp() != null && indicators.contains(log.getSourceIp())) {
-                grouped.computeIfAbsent(log.getSourceIp() + "|" + day, k -> new ArrayList<>()).add(log);
-            }
-            if (log.getDestIp() != null && indicators.contains(log.getDestIp())
-                    && !log.getDestIp().equals(log.getSourceIp())) {
-                grouped.computeIfAbsent(log.getDestIp() + "|" + day, k -> new ArrayList<>()).add(log);
+                grouped.computeIfAbsent(log.getSourceIp(), k -> new ArrayList<>()).add(log);
+            } else if (log.getDestIp() != null && indicators.contains(log.getDestIp())) {
+                grouped.computeIfAbsent(log.getDestIp(), k -> new ArrayList<>()).add(log);
             }
         }
 
         List<FindingDraft> drafts = new ArrayList<>();
         for (Map.Entry<String, List<CloudLog>> entry : grouped.entrySet()) {
-            String ip = entry.getKey().split("\\|", 2)[0];
+            String ip = entry.getKey();
             List<CloudLog> events = entry.getValue();
+            events.sort(Comparator.comparing(CloudLog::getEventTime));
             Set<String> related = new LinkedHashSet<>();
             for (CloudLog c : events) {
                 if (c.getActor() != null && !c.getActor().isBlank()) related.add("actor:" + c.getActor());

@@ -56,16 +56,26 @@ public class CorrelationService {
         for (int i = 0; i < n; i++) parent[i] = i;
 
         List<Set<String>> keySets = new ArrayList<>(n);
-        for (Finding f : allActive) {
-            keySets.add(extractKeys(f));
+        Map<String, List<Integer>> keyIndex = new HashMap<>();
+        for (int i = 0; i < n; i++) {
+            Set<String> keys = extractKeys(allActive.get(i));
+            keySets.add(keys);
+            for (String k : keys) {
+                keyIndex.computeIfAbsent(k, key -> new ArrayList<>()).add(i);
+            }
         }
 
         Duration prox = Duration.ofMinutes(proximityMinutes);
-        for (int i = 0; i < n; i++) {
-            for (int j = i + 1; j < n; j++) {
-                if (sharesAnyKey(keySets.get(i), keySets.get(j))
-                        && withinProximity(allActive.get(i), allActive.get(j), prox)) {
-                    union(parent, i, j);
+        for (Map.Entry<String, List<Integer>> entry : keyIndex.entrySet()) {
+            List<Integer> indices = entry.getValue();
+            for (int a = 0; a < indices.size(); a++) {
+                int i = indices.get(a);
+                for (int b = a + 1; b < indices.size(); b++) {
+                    int j = indices.get(b);
+                    if (find(parent, i) != find(parent, j)
+                            && withinProximity(allActive.get(i), allActive.get(j), prox)) {
+                        union(parent, i, j);
+                    }
                 }
             }
         }
@@ -75,11 +85,28 @@ public class CorrelationService {
             groups.computeIfAbsent(find(parent, i), k -> new ArrayList<>()).add(allActive.get(i));
         }
 
+        Set<String> producedDedupeKeys = new HashSet<>();
         int count = 0;
         for (List<Finding> group : groups.values()) {
-            upsertEventForGroup(group, highCspmResources, false);
+            String dedupe = upsertEventForGroup(group, highCspmResources, false);
+            producedDedupeKeys.add(dedupe);
             count++;
         }
+
+        // Clean up orphaned detection SecurityEvents whose dedupe keys are no longer produced
+        List<SecurityEvent> existingEvents = eventRepository.findAll();
+        for (SecurityEvent ev : existingEvents) {
+            if (ev.getDedupeKey() != null && !producedDedupeKeys.contains(ev.getDedupeKey())) {
+                // If this was a detection-related event (all its findings unlinked or no longer active)
+                List<Finding> linked = findingRepository.findAll().stream()
+                        .filter(f -> ev.getId().equals(f.getSecurityEventId()) && f.isActive())
+                        .toList();
+                if (linked.isEmpty()) {
+                    eventRepository.delete(ev);
+                }
+            }
+        }
+
         return count;
     }
 
@@ -102,7 +129,7 @@ public class CorrelationService {
         return count;
     }
 
-    private void upsertEventForGroup(List<Finding> group, Set<String> highCspmResources, boolean isCspm) {
+    private String upsertEventForGroup(List<Finding> group, Set<String> highCspmResources, boolean isCspm) {
         Instant minFirst = group.stream().map(Finding::getFirstSeen).min(Instant::compareTo).orElse(Instant.now());
         Instant maxLast = group.stream().map(Finding::getLastSeen).max(Instant::compareTo).orElse(Instant.now());
 
@@ -174,6 +201,7 @@ public class CorrelationService {
             f.setSecurityEventId(saved.getId());
             findingRepository.save(f);
         }
+        return dedupeKey;
     }
 
     @Transactional(readOnly = true)
@@ -191,8 +219,23 @@ public class CorrelationService {
         Set<String> keys = new LinkedHashSet<>();
         if (f.getEntityKey() != null && !f.getEntityKey().isBlank()) keys.add(f.getEntityKey().trim());
         if (f.getRelatedKeys() != null && !f.getRelatedKeys().isBlank()) {
-            for (String s : f.getRelatedKeys().split(",")) {
-                if (!s.isBlank()) keys.add(s.trim());
+            String raw = f.getRelatedKeys().trim();
+            if (raw.startsWith("[")) {
+                try {
+                    List<String> list = new com.fasterxml.jackson.databind.ObjectMapper().readValue(
+                            raw, new com.fasterxml.jackson.core.type.TypeReference<List<String>>() {});
+                    for (String s : list) {
+                        if (s != null && !s.isBlank()) keys.add(s.trim());
+                    }
+                } catch (Exception e) {
+                    for (String s : raw.replace("[", "").replace("]", "").replace("\"", "").split(",")) {
+                        if (!s.isBlank()) keys.add(s.trim());
+                    }
+                }
+            } else {
+                for (String s : raw.split(",")) {
+                    if (!s.isBlank()) keys.add(s.trim());
+                }
             }
         }
         return keys;
@@ -210,6 +253,7 @@ public class CorrelationService {
         Instant aEnd = a.getLastSeen();
         Instant bStart = b.getFirstSeen();
         Instant bEnd = b.getLastSeen();
+        if (aStart == null || aEnd == null || bStart == null || bEnd == null) return false;
         // Intervals overlap or are within prox of each other
         if (!aEnd.isBefore(bStart) && !bEnd.isBefore(aStart)) return true;
         if (aEnd.isBefore(bStart)) return Duration.between(aEnd, bStart).compareTo(prox) <= 0;

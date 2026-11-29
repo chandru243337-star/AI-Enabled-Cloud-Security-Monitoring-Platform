@@ -40,12 +40,12 @@ public class Anom003LargeOutboundRule implements DetectionRuleEvaluator {
         for (Map.Entry<String, List<CloudLog>> entry : bySourceIp.entrySet()) {
             String srcIp = entry.getKey();
             List<CloudLog> events = entry.getValue();
+            events.sort(Comparator.comparing(CloudLog::getEventTime));
 
             int left = 0;
             long runningBytes = 0;
             int activeStart = -1;
             int activeEnd = -1;
-            long peakBytes = 0;
 
             for (int right = 0; right < events.size(); right++) {
                 runningBytes += events.get(right).getBytes();
@@ -58,20 +58,24 @@ public class Anom003LargeOutboundRule implements DetectionRuleEvaluator {
                     if (activeStart == -1) {
                         activeStart = left;
                         activeEnd = right;
-                        peakBytes = runningBytes;
-                    } else if (left <= activeEnd) {
-                        activeEnd = right;
-                        if (runningBytes > peakBytes) peakBytes = runningBytes;
+                    } else if (events.get(left).getEventTime().isBefore(events.get(activeEnd).getEventTime())
+                            || events.get(left).getEventTime().equals(events.get(activeEnd).getEventTime())) {
+                        activeEnd = Math.max(activeEnd, right);
                     } else {
-                        drafts.add(buildDraft(ctx, srcIp, events.subList(activeStart, activeEnd + 1), peakBytes, maxBytes, windowMinutes));
+                        List<CloudLog> slice = events.subList(activeStart, activeEnd + 1);
+                        long observedBytes = 0;
+                        for (CloudLog sl : slice) observedBytes += sl.getBytes();
+                        drafts.add(buildDraft(ctx, srcIp, slice, observedBytes, maxBytes, windowMinutes));
                         activeStart = left;
                         activeEnd = right;
-                        peakBytes = runningBytes;
                     }
                 }
             }
             if (activeStart != -1) {
-                drafts.add(buildDraft(ctx, srcIp, events.subList(activeStart, activeEnd + 1), peakBytes, maxBytes, windowMinutes));
+                List<CloudLog> slice = events.subList(activeStart, activeEnd + 1);
+                long observedBytes = 0;
+                for (CloudLog sl : slice) observedBytes += sl.getBytes();
+                drafts.add(buildDraft(ctx, srcIp, slice, observedBytes, maxBytes, windowMinutes));
             }
         }
         return drafts;

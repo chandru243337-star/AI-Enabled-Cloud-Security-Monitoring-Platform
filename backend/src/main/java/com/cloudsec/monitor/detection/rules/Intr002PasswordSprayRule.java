@@ -38,34 +38,44 @@ public class Intr002PasswordSprayRule implements DetectionRuleEvaluator {
         for (Map.Entry<String, List<CloudLog>> entry : byIp.entrySet()) {
             String ip = entry.getKey();
             List<CloudLog> events = entry.getValue();
+            events.sort(Comparator.comparing(CloudLog::getEventTime));
 
             int left = 0;
             int activeStart = -1;
             int activeEnd = -1;
             int peakDistinct = 0;
+            Map<String, Integer> actorCounts = new HashMap<>();
 
             for (int right = 0; right < events.size(); right++) {
-                Instant rTime = events.get(right).getEventTime();
+                CloudLog rLog = events.get(right);
+                actorCounts.put(rLog.getActor(), actorCounts.getOrDefault(rLog.getActor(), 0) + 1);
+
+                Instant rTime = rLog.getEventTime();
                 while (left <= right && Duration.between(events.get(left).getEventTime(), rTime).compareTo(win) > 0) {
+                    String leftActor = events.get(left).getActor();
+                    int c = actorCounts.get(leftActor) - 1;
+                    if (c <= 0) {
+                        actorCounts.remove(leftActor);
+                    } else {
+                        actorCounts.put(leftActor, c);
+                    }
                     left++;
                 }
-                Set<String> actors = new HashSet<>();
-                for (int i = left; i <= right; i++) {
-                    actors.add(events.get(i).getActor());
-                }
-                if (actors.size() >= minDistinctActors) {
+
+                int distinctCount = actorCounts.size();
+                if (distinctCount >= minDistinctActors) {
                     if (activeStart == -1) {
                         activeStart = left;
                         activeEnd = right;
-                        peakDistinct = actors.size();
+                        peakDistinct = distinctCount;
                     } else if (left <= activeEnd) {
                         activeEnd = right;
-                        if (actors.size() > peakDistinct) peakDistinct = actors.size();
+                        if (distinctCount > peakDistinct) peakDistinct = distinctCount;
                     } else {
                         drafts.add(buildDraft(ctx, ip, events.subList(activeStart, activeEnd + 1), peakDistinct, minDistinctActors, windowMinutes));
                         activeStart = left;
                         activeEnd = right;
-                        peakDistinct = actors.size();
+                        peakDistinct = distinctCount;
                     }
                 }
             }

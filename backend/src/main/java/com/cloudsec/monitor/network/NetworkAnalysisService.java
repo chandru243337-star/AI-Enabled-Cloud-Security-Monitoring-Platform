@@ -38,7 +38,7 @@ public class NetworkAnalysisService {
             if (sourceIp != null && !sourceIp.isBlank() && !sourceIp.equals(c.getSourceIp())) continue;
             if (destIp != null && !destIp.isBlank() && !destIp.equals(c.getDestIp())) continue;
             if (protocol != null && !protocol.isBlank() && !protocol.equalsIgnoreCase(c.getProtocol())) continue;
-            if (outcome != null && !outcome.isBlank() && !outcome.equalsIgnoreCase(c.getOutcome().name())) continue;
+            if (outcome != null && !outcome.isBlank() && (c.getOutcome() == null || !outcome.equalsIgnoreCase(c.getOutcome().name()))) continue;
             filtered.add(c);
         }
 

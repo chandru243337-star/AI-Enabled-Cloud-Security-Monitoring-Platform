@@ -10,4 +10,6 @@ public interface FindingRepository extends JpaRepository<Finding, Long>, JpaSpec
     boolean existsByDedupeKey(String dedupeKey);
     List<Finding> findByCategoryAndActiveTrue(String category);
     List<Finding> findByCategoryOrderByCreatedAtDesc(String category);
+    long countByActiveTrue();
+    List<Finding> findAllByActiveTrue();
 }

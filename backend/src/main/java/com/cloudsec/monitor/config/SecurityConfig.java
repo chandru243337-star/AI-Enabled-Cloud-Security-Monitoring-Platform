@@ -60,7 +60,7 @@ public class SecurityConfig {
             )
             .headers(headers -> headers
                 .contentSecurityPolicy(csp -> csp
-                    .policyDirectives("default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; frame-ancestors 'none'")
+                    .policyDirectives("default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data:; frame-ancestors 'none'")
                 )
                 .contentTypeOptions(contentType -> {})
                 .referrerPolicy(referrer -> referrer
@@ -85,12 +85,28 @@ public class SecurityConfig {
                 .authenticationEntryPoint((request, response, authException) -> {
                     response.setContentType("application/json");
                     response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-                    response.getWriter().write("{\"timestamp\":\"" + java.time.Instant.now() + "\",\"status\":401,\"error\":\"Unauthorized\",\"message\":\"Authentication required\",\"path\":\"" + request.getRequestURI() + "\",\"fieldErrors\":[]}");
+                    String json = new com.fasterxml.jackson.databind.ObjectMapper().writeValueAsString(java.util.Map.of(
+                            "timestamp", java.time.Instant.now().toString(),
+                            "status", 401,
+                            "error", "Unauthorized",
+                            "message", "Authentication required",
+                            "path", request.getRequestURI(),
+                            "fieldErrors", java.util.List.of()
+                    ));
+                    response.getWriter().write(json);
                 })
                 .accessDeniedHandler((request, response, accessDeniedException) -> {
                     response.setContentType("application/json");
                     response.setStatus(HttpServletResponse.SC_FORBIDDEN);
-                    response.getWriter().write("{\"timestamp\":\"" + java.time.Instant.now() + "\",\"status\":403,\"error\":\"Forbidden\",\"message\":\"Access denied\",\"path\":\"" + request.getRequestURI() + "\",\"fieldErrors\":[]}");
+                    String json = new com.fasterxml.jackson.databind.ObjectMapper().writeValueAsString(java.util.Map.of(
+                            "timestamp", java.time.Instant.now().toString(),
+                            "status", 403,
+                            "error", "Forbidden",
+                            "message", "Access denied",
+                            "path", request.getRequestURI(),
+                            "fieldErrors", java.util.List.of()
+                    ));
+                    response.getWriter().write(json);
                 })
             );
 

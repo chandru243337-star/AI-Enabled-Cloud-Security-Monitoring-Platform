@@ -38,8 +38,13 @@ public class Intr003SuccessAfterFailuresRule implements DetectionRuleEvaluator {
             }
         }
 
+        // Pre-sort failures per IP
+        for (List<CloudLog> fList : failuresByIp.values()) {
+            fList.sort(Comparator.comparing(CloudLog::getEventTime));
+        }
+
         List<FindingDraft> drafts = new ArrayList<>();
-        Set<String> emittedPerIpMinute = new HashSet<>();
+        Set<String> emittedPerIp = new HashSet<>();
 
         for (CloudLog succ : successes) {
             String ip = succ.getSourceIp();
@@ -47,16 +52,22 @@ public class Intr003SuccessAfterFailuresRule implements DetectionRuleEvaluator {
             if (priorList == null || priorList.isEmpty()) continue;
 
             Instant sTime = succ.getEventTime();
+            Instant minTime = sTime.minus(win);
+
             List<CloudLog> matchingFailures = new ArrayList<>();
             for (CloudLog f : priorList) {
-                if (!f.getEventTime().isAfter(sTime) && Duration.between(f.getEventTime(), sTime).compareTo(win) <= 0) {
+                Instant fTime = f.getEventTime();
+                if (!fTime.isBefore(minTime) && !fTime.isAfter(sTime)) {
                     matchingFailures.add(f);
                 }
             }
 
             if (matchingFailures.size() >= minPriorFailures) {
-                String dedupeHint = ip + "|" + sTime.getEpochSecond() / 60;
-                if (!emittedPerIpMinute.add(dedupeHint)) continue;
+                String firstFailureKey = matchingFailures.get(0).getId() != null
+                        ? String.valueOf(matchingFailures.get(0).getId())
+                        : String.valueOf(matchingFailures.get(0).getEventTime().toEpochMilli());
+                String dedupeHint = ip + "|" + firstFailureKey;
+                if (!emittedPerIp.add(dedupeHint)) continue;
 
                 String actor = succ.getActor() != null ? succ.getActor() : "unknown";
                 Provenance prov = succ.getProvenance() != null ? succ.getProvenance() : Provenance.SAMPLE;

@@ -30,14 +30,14 @@ public class ReportController {
         List<Finding> all = findingRepository.findAll();
         List<String> headers = List.of("ID", "RuleId", "Category", "Severity", "Title", "EntityKey", "Active", "Provenance");
         List<List<String>> rows = all.stream().map(f -> List.of(
-                String.valueOf(f.getId()),
-                f.getRuleId(),
-                f.getCategory(),
-                f.getSeverity().name(),
-                f.getTitle(),
+                f.getId() != null ? String.valueOf(f.getId()) : "",
+                f.getRuleId() != null ? f.getRuleId() : "",
+                f.getCategory() != null ? f.getCategory() : "",
+                f.getSeverity() != null ? f.getSeverity().name() : "",
+                f.getTitle() != null ? f.getTitle() : "",
                 f.getEntityKey() != null ? f.getEntityKey() : "",
                 String.valueOf(f.isActive()),
-                f.getProvenance().name()
+                f.getProvenance() != null ? f.getProvenance().name() : "SAMPLE"
         )).toList();
 
         byte[] csv = CsvExporter.toCsv(headers, rows).getBytes(StandardCharsets.UTF_8);

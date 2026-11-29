@@ -1,5 +1,6 @@
 package com.cloudsec.monitor.detection;
 
+import com.cloudsec.monitor.alerts.AlertService;
 import com.cloudsec.monitor.auth.AuditService;
 import com.cloudsec.monitor.common.HashUtils;
 import com.cloudsec.monitor.common.Provenance;
@@ -39,6 +40,7 @@ public class DetectionRunService {
     private final FindingRepository findingRepository;
     private final Map<String, DetectionRuleEvaluator> evaluators;
     private final CorrelationService correlationService;
+    private final AlertService alertService;
     private final AuditService auditService;
     private final ObjectMapper objectMapper;
 
@@ -48,6 +50,7 @@ public class DetectionRunService {
                                FindingRepository findingRepository,
                                List<DetectionRuleEvaluator> evaluatorList,
                                CorrelationService correlationService,
+                               AlertService alertService,
                                AuditService auditService,
                                ObjectMapper objectMapper) {
         this.ruleRepository = ruleRepository;
@@ -55,6 +58,7 @@ public class DetectionRunService {
         this.logRepository = logRepository;
         this.findingRepository = findingRepository;
         this.correlationService = correlationService;
+        this.alertService = alertService;
         this.auditService = auditService;
         this.objectMapper = objectMapper;
         this.evaluators = new HashMap<>();
@@ -166,6 +170,7 @@ public class DetectionRunService {
             List<FindingDraft> drafts = evaluator.evaluate(ctx);
 
             for (FindingDraft d : drafts) {
+                if (d.firstSeen() == null || d.lastSeen() == null) continue;
                 Instant truncatedFirst = d.firstSeen().truncatedTo(ChronoUnit.MINUTES);
                 Provenance prov = d.provenance() != null ? d.provenance() : Provenance.SAMPLE;
                 String dedupeKey = HashUtils.sha256(
@@ -210,6 +215,7 @@ public class DetectionRunService {
         }
 
         int eventsCount = correlationService.correlateDetectionFindings(30);
+        int alertsCreated = alertService.generateAlertsFromEvents();
         run.setFindingsCreated(created);
         run.setFindingsUpdated(updated);
         run.setEventsCreated(eventsCount);
@@ -217,14 +223,38 @@ public class DetectionRunService {
         run.setFinishedAt(Instant.now());
         DetectionRun saved = runRepository.save(run);
 
-        auditService.record(run.getTriggeredBy(), "DETECTION_RUN", "detection_run", saved.getId(),
-                "Scope=" + scope + ", logs=" + logs.size() + ", created=" + created + ", updated=" + updated);
+        try {
+            auditService.record(run.getTriggeredBy(), "DETECTION_RUN", "detection_run", saved.getId(),
+                    "Scope=" + scope + ", logs=" + logs.size() + ", created=" + created + ", updated=" + updated + ", alerts=" + alertsCreated);
+        } catch (Exception e) {
+            org.slf4j.LoggerFactory.getLogger(DetectionRunService.class).warn("Failed to write audit log for detection run", e);
+        }
 
         return saved;
     }
 
     private List<CloudLog> loadScopedLogs(RunRequest req, String scope) {
-        PageRequest limit = PageRequest.of(0, MAX_LOGS_PER_RUN + 1);
+        if ("RANGE".equals(scope) && req != null && req.from() != null && req.to() != null) {
+            long count = logRepository.countByEventTimeBetween(req.from(), req.to());
+            if (count > MAX_LOGS_PER_RUN) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                        "Scope exceeds maximum 50,000 logs per detection run. Narrow the scope.");
+            }
+        } else if ("UPLOAD".equals(scope) && req != null && req.uploadId() != null) {
+            long count = logRepository.countByUploadId(req.uploadId());
+            if (count > MAX_LOGS_PER_RUN) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                        "Scope exceeds maximum 50,000 logs per detection run. Narrow the scope.");
+            }
+        } else {
+            long count = logRepository.count();
+            if (count > MAX_LOGS_PER_RUN) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                        "Scope exceeds maximum 50,000 logs per detection run. Narrow the scope.");
+            }
+        }
+
+        PageRequest limit = PageRequest.of(0, MAX_LOGS_PER_RUN);
         Page<CloudLog> page;
         if ("UPLOAD".equals(scope) && req != null && req.uploadId() != null) {
             page = logRepository.findByUploadIdOrderedByEventTime(req.uploadId(), limit);
@@ -232,11 +262,6 @@ public class DetectionRunService {
             page = logRepository.findByTimeRangeOrderedByEventTime(req.from(), req.to(), limit);
         } else {
             page = logRepository.findAllOrderedByEventTime(limit);
-        }
-
-        if (page.getContent().size() > MAX_LOGS_PER_RUN) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                    "Scope exceeds maximum 50,000 logs per detection run. Narrow the scope.");
         }
         return page.getContent();
     }

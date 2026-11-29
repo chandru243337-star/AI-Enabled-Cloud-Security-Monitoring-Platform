@@ -10,7 +10,10 @@ function getCookie(name) {
     return null;
 }
 
-export async function getCsrfToken() {
+// Bug 25 fix: cache the in-flight CSRF promise to prevent duplicate fetches in concurrent calls
+let csrfPromise = null;
+
+async function fetchCsrf() {
     let token = getCookie("XSRF-TOKEN");
     if (!token) {
         try {
@@ -25,6 +28,16 @@ export async function getCsrfToken() {
     }
     return token || "";
 }
+
+export async function getCsrfToken() {
+    if (!csrfPromise) {
+        csrfPromise = fetchCsrf().finally(() => { csrfPromise = null; });
+    }
+    return csrfPromise;
+}
+
+// Bug 25 fix: suppress duplicate 401 redirects + toasts when session expires
+let sessionExpired = false;
 
 export async function apiRequest(path, options = {}) {
     const headers = { ...options.headers };
@@ -49,7 +62,10 @@ export async function apiRequest(path, options = {}) {
         });
 
         if (response.status === 401) {
-            window.location.hash = "#/login";
+            if (!sessionExpired) {
+                sessionExpired = true;
+                window.location.hash = "#/login";
+            }
             throw new Error("Session expired or unauthenticated");
         }
 
@@ -76,6 +92,11 @@ export async function apiRequest(path, options = {}) {
     } catch (err) {
         throw err;
     }
+}
+
+// Reset session-expired flag when navigating to login (called from login page)
+export function resetSessionState() {
+    sessionExpired = false;
 }
 
 // Alias for pages importing apiFetch

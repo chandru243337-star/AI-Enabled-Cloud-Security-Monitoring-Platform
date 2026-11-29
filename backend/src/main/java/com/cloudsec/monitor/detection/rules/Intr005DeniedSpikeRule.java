@@ -39,7 +39,7 @@ public class Intr005DeniedSpikeRule implements DetectionRuleEvaluator {
                     entry.getValue(), windowMinutes, threshold);
             for (WindowUtils.MergedWindow w : windows) {
                 int observed = w.events().size();
-                Severity sev = WindowUtils.escalateIfThreeX(ctx.getBaseSeverity(), observed, maxDenied);
+                Severity sev = WindowUtils.escalateIfThreeX(ctx.getBaseSeverity(), observed, threshold);
                 Set<String> ips = new LinkedHashSet<>();
                 for (CloudLog c : w.events()) {
                     if (c.getSourceIp() != null && !c.getSourceIp().isBlank()) ips.add("ip:" + c.getSourceIp());

@@ -4,6 +4,7 @@ import com.cloudsec.monitor.alerts.Alert;
 import com.cloudsec.monitor.alerts.AlertRepository;
 import com.cloudsec.monitor.common.AlertStatus;
 import com.cloudsec.monitor.common.IncidentStatus;
+import com.cloudsec.monitor.common.IpUtils;
 import com.cloudsec.monitor.common.Severity;
 import com.cloudsec.monitor.compliance.ComplianceService;
 import com.cloudsec.monitor.findings.Finding;
@@ -11,6 +12,7 @@ import com.cloudsec.monitor.findings.FindingRepository;
 import com.cloudsec.monitor.incidents.IncidentRepository;
 import com.cloudsec.monitor.logs.CloudLogRepository;
 import com.cloudsec.monitor.response.ResponseActionService;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -33,31 +35,38 @@ public class AssistantService {
     private final IncidentRepository incidentRepository;
     private final ComplianceService complianceService;
     private final ResponseActionService responseService;
+    private final String llmProvider;
 
     public AssistantService(CloudLogRepository logRepository,
                             FindingRepository findingRepository,
                             AlertRepository alertRepository,
                             IncidentRepository incidentRepository,
                             ComplianceService complianceService,
-                            ResponseActionService responseService) {
+                            ResponseActionService responseService,
+                            @Value("${app.llm.provider:NONE}") String llmProvider) {
         this.logRepository = logRepository;
         this.findingRepository = findingRepository;
         this.alertRepository = alertRepository;
         this.incidentRepository = incidentRepository;
         this.complianceService = complianceService;
         this.responseService = responseService;
+        this.llmProvider = llmProvider;
     }
 
     public StatusResponse getStatus() {
-        return new StatusResponse("FALLBACK", false);
+        boolean isLlm = !"NONE".equalsIgnoreCase(llmProvider);
+        return new StatusResponse(isLlm ? "LLM" : "FALLBACK", isLlm);
     }
 
     @Transactional(readOnly = true)
     public AskResponse ask(String question) {
-        if (question == null || question.isBlank() || question.length() > 500) {
+        if (question == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Question must be 1..500 characters");
         }
         String q = question.trim();
+        if (q.isEmpty() || q.length() > 500) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Question must be 1..500 characters");
+        }
         String lower = q.toLowerCase();
         List<SourceRef> sources = new ArrayList<>();
 
@@ -84,17 +93,19 @@ public class AssistantService {
         Matcher ipM = IP_PATTERN.matcher(q);
         if (ipM.find()) {
             String ip = ipM.group(1);
-            long fCount = findingRepository.findAll().stream()
-                    .filter(f -> (f.getEntityKey() != null && f.getEntityKey().contains(ip))
-                            || (f.getRelatedKeys() != null && f.getRelatedKeys().contains(ip)))
-                    .count();
-            boolean blocked = responseService.getActiveBlocklist().stream()
-                    .anyMatch(a -> ip.equals(a.getTargetValue()));
-            if (fCount == 0 && !blocked) {
-                return new AskResponse("I don't have data on that: no findings or simulated blocks for IP " + ip + ".", "FALLBACK", sources, DISCLAIMER);
+            if (IpUtils.isValidIp(ip)) {
+                long fCount = findingRepository.findAll().stream()
+                        .filter(f -> (f.getEntityKey() != null && f.getEntityKey().contains(ip))
+                                || (f.getRelatedKeys() != null && f.getRelatedKeys().contains(ip)))
+                        .count();
+                boolean blocked = responseService.getActiveBlocklist().stream()
+                        .anyMatch(a -> ip.equals(a.getTargetValue()));
+                if (fCount == 0 && !blocked) {
+                    return new AskResponse("I don't have data on that: no findings or simulated blocks for IP " + ip + ".", "FALLBACK", sources, DISCLAIMER);
+                }
+                return new AskResponse(String.format("IP %s appears in %d finding(s). Simulated block active: %s.",
+                        ip, fCount, blocked ? "YES" : "NO"), "FALLBACK", sources, DISCLAIMER);
             }
-            return new AskResponse(String.format("IP %s appears in %d finding(s). Simulated block active: %s.",
-                    ip, fCount, blocked ? "YES" : "NO"), "FALLBACK", sources, DISCLAIMER);
         }
 
         // 3. Compliance

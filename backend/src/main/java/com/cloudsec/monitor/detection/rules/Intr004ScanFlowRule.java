@@ -37,6 +37,7 @@ public class Intr004ScanFlowRule implements DetectionRuleEvaluator {
             String srcIp = parts[0];
             String dstIp = parts[1];
             List<CloudLog> events = entry.getValue();
+            events.sort(Comparator.comparing(CloudLog::getEventTime));
 
             int left = 0;
             int activeStart = -1;
@@ -61,7 +62,10 @@ public class Intr004ScanFlowRule implements DetectionRuleEvaluator {
                         activeEnd = right;
                         if (ports.size() > peakPorts) peakPorts = ports.size();
                     } else {
-                        drafts.add(buildDraft(ctx, srcIp, dstIp, events.subList(activeStart, activeEnd + 1), peakPorts, minDistinctPorts, windowMinutes));
+                        List<CloudLog> slice = events.subList(activeStart, activeEnd + 1);
+                        Set<Integer> slicePorts = new HashSet<>();
+                        for (CloudLog sl : slice) slicePorts.add(sl.getDestPort());
+                        drafts.add(buildDraft(ctx, srcIp, dstIp, slice, slicePorts.size(), minDistinctPorts, windowMinutes));
                         activeStart = left;
                         activeEnd = right;
                         peakPorts = ports.size();
@@ -69,7 +73,10 @@ public class Intr004ScanFlowRule implements DetectionRuleEvaluator {
                 }
             }
             if (activeStart != -1) {
-                drafts.add(buildDraft(ctx, srcIp, dstIp, events.subList(activeStart, activeEnd + 1), peakPorts, minDistinctPorts, windowMinutes));
+                List<CloudLog> slice = events.subList(activeStart, activeEnd + 1);
+                Set<Integer> slicePorts = new HashSet<>();
+                for (CloudLog sl : slice) slicePorts.add(sl.getDestPort());
+                drafts.add(buildDraft(ctx, srcIp, dstIp, slice, slicePorts.size(), minDistinctPorts, windowMinutes));
             }
         }
         return drafts;

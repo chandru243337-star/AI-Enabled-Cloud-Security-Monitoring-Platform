@@ -4,7 +4,7 @@ import java.util.regex.Pattern;
 
 public final class IpUtils {
     private static final Pattern IPV4_PATTERN = Pattern.compile(
-            "^((25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)\\.?\\b){4}$"
+            "^((25[0-5]|2[0-4]\\d|1\\d{2}|[1-9]?\\d)\\.){3}(25[0-5]|2[0-4]\\d|1\\d{2}|[1-9]?\\d)$"
     );
 
     private static final Pattern IPV6_PATTERN = Pattern.compile(
@@ -38,13 +38,22 @@ public final class IpUtils {
      * - 192.168.0.0/16
      * - 127.0.0.0/8 (Loopback)
      * - 169.254.0.0/16 (Link-Local)
-     * - IPv6 loopback (::1) and Unique Local Address (fc00::/7 / fd00::/8)
+     * - IPv6 loopback (::1), Unique Local Address (fc00::/7 -> (h1 & 0xFE00) == 0xFC00), and link-local (fe80::/10 -> (h1 & 0xFFC0) == 0xFE80)
      */
     public static boolean isPrivate(String ip) {
-        if (!isValidIp(ip)) {
+        if (ip == null || ip.isBlank()) {
             return false;
         }
         String clean = ip.trim();
+
+        // Handle IPv4-mapped IPv6 address (e.g. ::ffff:192.168.1.1)
+        if (clean.toLowerCase().startsWith("::ffff:")) {
+            String potentialIpv4 = clean.substring(7);
+            if (isValidIpv4(potentialIpv4)) {
+                return isPrivate(potentialIpv4);
+            }
+        }
+
         if (isValidIpv4(clean)) {
             String[] parts = clean.split("\\.");
             int octet1 = Integer.parseInt(parts[0]);
@@ -64,8 +73,34 @@ public final class IpUtils {
             return false;
         }
 
+        if (!isValidIpv6(clean)) {
+            return false;
+        }
+
         // IPv6 checks
         String lower = clean.toLowerCase();
-        return lower.equals("::1") || lower.startsWith("fc") || lower.startsWith("fd") || lower.startsWith("fe80:");
+        if (lower.equals("::1")) {
+            return true;
+        }
+
+        // Parse first hextet
+        String firstHextetStr = lower.split(":")[0];
+        if (firstHextetStr.isEmpty() && lower.startsWith("::")) {
+            // Address starts with ::
+            return false;
+        }
+        try {
+            int h1 = Integer.parseInt(firstHextetStr, 16);
+            // Unique Local Address: fc00::/7 -> (h1 & 0xFE00) == 0xFC00
+            if ((h1 & 0xFE00) == 0xFC00) {
+                return true;
+            }
+            // Link-local: fe80::/10 -> (h1 & 0xFFC0) == 0xFE80 (covers fe80 through febf)
+            if ((h1 & 0xFFC0) == 0xFE80) {
+                return true;
+            }
+        } catch (NumberFormatException ignored) {}
+
+        return false;
     }
 }

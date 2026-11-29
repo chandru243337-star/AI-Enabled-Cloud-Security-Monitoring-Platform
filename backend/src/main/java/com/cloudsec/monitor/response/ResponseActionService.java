@@ -50,6 +50,15 @@ public class ResponseActionService {
         if ("BLOCK_IP_SIM".equals(type) && !IpUtils.isValidIp(target)) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "BLOCK_IP_SIM targetValue must be a valid IP literal");
         }
+        if ("BLOCK_IP_SIM".equals(type)) {
+            boolean alreadyBlocked = repository.findAll().stream()
+                    .anyMatch(a -> "BLOCK_IP_SIM".equals(a.getActionType())
+                            && "EXECUTED_SIM".equals(a.getStatus())
+                            && target.equals(a.getTargetValue()));
+            if (alreadyBlocked) {
+                throw new ResponseStatusException(HttpStatus.CONFLICT, "IP " + target + " is already blocked in simulation");
+            }
+        }
         if (req.reason() == null || req.reason().trim().length() < 10) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Reason must be at least 10 characters");
         }
@@ -119,6 +128,9 @@ public class ResponseActionService {
 
     @Transactional
     public ResponseAction reject(Long id, NoteRequest req, String username) {
+        if (!safeTestMode) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Safe test mode is off; simulated responses disabled");
+        }
         ResponseAction action = getById(id);
         if (!"PROPOSED".equals(action.getStatus())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Only PROPOSED actions can be rejected");

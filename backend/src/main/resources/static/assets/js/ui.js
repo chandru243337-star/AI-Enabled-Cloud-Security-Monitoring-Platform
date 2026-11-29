@@ -42,7 +42,7 @@ export function createSeverityBadge(severity) {
 
 export function createProvenanceBadge(provenance) {
     const prov = (provenance || "SAMPLE").toUpperCase();
-    const label = prov === "AWS" ? "AWS (read-only)" : "SAMPLE / SIMULATED";
+    const label = prov === "AWS" ? "AWS (read-only)" : prov === "SAMPLE" ? "SAMPLE / SIMULATED" : prov;
     return el("span", { class: `badge badge-provenance-${prov}` }, label);
 }
 

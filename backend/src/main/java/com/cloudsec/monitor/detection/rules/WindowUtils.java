@@ -44,9 +44,10 @@ public final class WindowUtils {
                 if (activeStartIdx == -1) {
                     activeStartIdx = left;
                     activeEndIdx = right;
-                } else if (left <= activeEndIdx) {
-                    // Overlapping window: extend
-                    activeEndIdx = right;
+                } else if (sortedEvents.get(left).getEventTime().isBefore(sortedEvents.get(activeEndIdx).getEventTime())
+                        || sortedEvents.get(left).getEventTime().equals(sortedEvents.get(activeEndIdx).getEventTime())) {
+                    // Overlapping window in time: extend
+                    activeEndIdx = Math.max(activeEndIdx, right);
                 } else {
                     // Disjoint window: flush previous
                     result.add(buildWindow(sortedEvents, activeStartIdx, activeEndIdx));

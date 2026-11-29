@@ -18,6 +18,8 @@ import { renderResponse } from "./pages/response.js";
 import { renderAssistant } from "./pages/assistant.js";
 import { renderReports } from "./pages/reports.js";
 
+let renderSeq = 0;
+
 const routes = {
     "/dashboard": {
         title: "Security Operations Dashboard",
@@ -106,7 +108,12 @@ async function handleRoute() {
     const appContainer = document.getElementById("app");
     if (!appContainer) return;
 
+    // Bug 24 fix: prevent stale async render from replacing a newer route
+    const seq = ++renderSeq;
+
     const user = await checkAuth();
+    if (seq !== renderSeq) return; // a newer navigation happened while we awaited
+
     const route = routes[path] || routes["/dashboard"];
 
     // Update active nav styling
