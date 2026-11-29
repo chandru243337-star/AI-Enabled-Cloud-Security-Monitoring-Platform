@@ -1,8 +1,8 @@
 spring:
   datasource:
     url: ${DB_URL:jdbc:mysql://localhost:3306/cloudsec_monitor?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true}
-    username: ${DB_USERNAME:cloudsec_user}
-    password: ${DB_PASSWORD:change_this_password}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:chandru2552@/}
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:

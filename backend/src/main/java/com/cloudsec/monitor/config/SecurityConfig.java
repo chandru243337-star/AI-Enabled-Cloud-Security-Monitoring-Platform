@@ -72,6 +72,7 @@ public class SecurityConfig {
                     "/api/health",
                     "/api/auth/login",
                     "/api/auth/register",
+                    "/api/auth/csrf",
                     "/",
                     "/index.html",
                     "/assets/**",

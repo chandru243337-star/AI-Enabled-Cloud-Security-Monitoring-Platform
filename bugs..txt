@@ -1,0 +1,91 @@
+# Bugs + One-Line Fixes (Video-Ready)
+
+## 1. `WindowUtils.findMergedCountWindows` — broken window merge
+**Fix:** Replace the `left <= activeEndIdx` extension check with a time-range overlap test: extend only when `sortedEvents.get(left).getEventTime().isBefore(sortedEvents.get(activeEndIdx).getEventTime())`, and track `peakCount` per window instead of using `slice.size()` as observed.
+
+## 2. `Intr002PasswordSprayRule` — unsorted events + O(n·w) actor rebuild
+**Fix:** Sort `events` by `getEventTime()` before the loop (`events.sort(Comparator.comparing(CloudLog::getEventTime))`), and maintain an incremental `Map<String,Integer> actorCount` sliding set instead of rebuilding a `HashSet` from `left..right` each iteration.
+
+## 3. `Intr003SuccessAfterFailuresRule` — O(n·m) scan + dedupe collision
+**Fix:** Pre-sort failures per IP and use a two-pointer / binary search (`Collections.binarySearch` on a time-indexed list) to count failures in `[sTime - win, sTime]`, and change the dedupe hint to `ip + "|" + matchingFailures.get(0).getId()` (or the first failure's truncated time) instead of `epochSecond/60`.
+
+## 4. `Intr004ScanFlowRule` — unsorted events + peak/slice mismatch
+**Fix:** Sort `events` by `getEventTime()` before the loop, and compute `observedPorts` as `distinct ports in the merged slice` (not `peakPorts`) so `observedValue` matches the evidence actually passed to `buildDraft`.
+
+## 5. `Anom003LargeOutboundRule` — same merge + peak mismatch
+**Fix:** Replace the `left <= activeEnd` extension check with a time-overlap test, and compute `observedBytes` by summing `slice` bytes instead of using `peakBytes`.
+
+## 6. `Intr006KnownIndicatorRule` — day-boundary split + role mixing
+**Fix:** Group by `ip` only (drop `| + day`), and add `if (log.getSourceIp()... )` / `else if (destIp...)` so an event matching both roles is only counted once per IP.
+
+## 7. `IpUtils.IPV4_PATTERN` — regex accepts invalid IPs
+**Fix:** Replace the pattern with the canonical strict one: `^((25[0-5]|2[0-4]\\d|1\\d{2}|[1-9]?\\d)\\.){3}(25[0-5]|2[0-4]\\d|1\\d{2}|[1-9]?\\d)$`.
+
+## 8. `IpUtils.isPrivate` — IPv6 ULA/link-local too broad & misses fe81–febf
+**Fix:** For IPv6, parse the first hextet and check `(h1 & 0xFE00) == 0xFC00` for ULA and `(h1 & 0xFFC0) == 0xFE80` for link-local, instead of `startsWith("fc")`/`startsWith("fe80:")`; also unwrap `::ffff:x.x.x.x` mapped addresses before the IPv4 check.
+
+## 9. `CorrelationService.correlateDetectionFindings` — O(n²) + orphaned events
+**Fix:** Replace the pairwise `for i/for j` with a `Map<String, List<Integer>>` inverted index on keys (only compare findings sharing a key), and before re-linking, `eventRepository.delete` (or set `active=false` on) any `SecurityEvent` whose dedupe key is no longer produced.
+
+## 10. `AlertService.generateAlertsFromEvents` — never called in production
+**Fix:** In `DetectionRunService.runDetection`, after `correlationService.correlateDetectionFindings(30)`, add `int alerts = alertService.generateAlertsFromEvents();` and inject `AlertService` into the constructor.
+
+## 11. `AlertService.getAlerts` — escape char + lowercase order
+**Fix:** Lowercase before escaping (`String pat = "%" + q.toLowerCase().replace("\\","\\\\").replace("%","\\%").replace("_","\\_") + "%";`) and keep `cb.like(cb.lower(r.get("title")), pat, '\\')`.
+
+## 12. `ReportController.exportFindingsCsv` — NPE on null fields
+**Fix:** Use `String.valueOf(f.getId())`, and null-safe helpers for the rest, e.g. `f.getRuleId() != null ? f.getRuleId() : ""`, `f.getCategory() != null ? f.getCategory() : ""`, `f.getTitle() != null ? f.getTitle() : ""`, `f.getProvenance() != null ? f.getProvenance().name() : "SAMPLE"`.
+
+## 13. `CsvExporter.escapeCell` — incomplete injection guard
+**Fix:** After the leading-char check, also prefix `'` when `s` contains `\n` or `\r` followed by `= + - @ \t \r` anywhere (`if (s.matches("(?s).*[\\n\\r][=+\\-@\\t\\r].*")) s = "'" + s;`).
+
+## 14. `NetworkAnalysisService.getSummary` — NPE on null outcome
+**Fix:** Change to `if (outcome != null && !outcome.isBlank() && (c.getOutcome() == null || !outcome.equalsIgnoreCase(c.getOutcome().name()))) continue;`.
+
+## 15. `SecurityConfig` — unescaped URI in error JSON
+**Fix:** Replace string concatenation with Jackson: `response.getWriter().write(new ObjectMapper().writeValueAsString(Map.of("timestamp", Instant.now().toString(), "status", 401, "error", "Unauthorized", "message", "Authentication required", "path", request.getRequestURI(), "fieldErrors", List.of())));` (and same for the 403 handler).
+
+## 16. `SecurityConfig` CSP — inline style breakage
+**Fix:** Add `'unsafe-inline'` to `style-src` only if dynamic `style=""` attributes are used, or migrate inline styles to classes; keep `script-src` strict.
+
+## 17. `AssistantService.ask` — IP regex false positives
+**Fix:** After `ipM.find()`, add `if (!IpUtils.isValidIp(ip)) { return fallback; }` before treating it as an IP lookup, and trim `question` before the `length() > 500` check.
+
+## 18. `ResponseActionService` — no duplicate-block guard + inconsistent safe-test-mode
+**Fix:** In `propose`, reject if `repository.findAll().stream().anyMatch(a -> "BLOCK_IP_SIM".equals(a.getActionType()) && "EXECUTED_SIM".equals(a.getStatus()) && target.equals(a.getTargetValue()))`; and add the same `if (!safeTestMode)` guard at the top of `reject()`.
+
+## 19. `DetectionRunService.runDetection` — audit rollback + wasteful fetch
+**Fix:** Move `auditService.record(...)` outside the transactional boundary (or catch and log its exceptions), and replace the `PageRequest.of(0, MAX+1)` fetch with `logRepository.countByEventTimeBetween(...)` (or a scoped `count`) before fetching.
+
+## 20. `WindowUtils.escalateIfThreeX` — off-by-one vs firing threshold
+**Fix:** In `Intr005DeniedSpikeRule` and `Anom001VolumeBurstRule`, pass `threshold` (i.e., `maxDenied + 1` / `maxEvents + 1`) to `escalateIfThreeX` instead of `maxDenied` / `maxEvents`.
+
+## 21. `relatedKeys` — comma delimiter collision
+**Fix:** Change `String.join(",", ...)` to a JSON array (`objectMapper.writeValueAsString(keys)`) and update `CorrelationService.extractKeys` to parse JSON when the string starts with `[`, falling back to comma-split otherwise.
+
+## 22. `DashboardController.getSummary` — loads all rows
+**Fix:** Replace `findingRepository.findAll().stream().filter(...)` with `findingRepository.countByActiveTrue()` and add `alertRepository.countByStatusNotIn(List.of(RESOLVED, FALSE_POSITIVE))` / `incidentRepository.countByStatusNot(CLOSED)` repository methods.
+
+## 23. `ui.js createProvenanceBadge` — label fallback mismatch
+**Fix:** Change to `const label = prov === "AWS" ? "AWS (read-only)" : prov === "SAMPLE" ? "SAMPLE / SIMULATED" : prov;` so unknown provenances display their raw name.
+
+## 24. `router.js` — async render race
+**Fix:** Add a module-level `let renderSeq = 0;` and in `handleRoute` do `const seq = ++renderSeq;` before awaiting, then `if (seq !== renderSeq) return;` right before `route.render(appContainer)`.
+
+## 25. `api.js` — CSRF race + 401 toast/redirect double feedback
+**Fix:** Cache the in-flight CSRF promise (`let csrfPromise; if (!csrfPromise) csrfPromise = fetchCsrf().finally(() => csrfPromise = null);`) and on 401 set a flag (`sessionExpired = true`) that suppresses `showToast` for that request.
+
+## 26. `DetectionRunService` — NPE on null `firstSeen`
+**Fix:** Before truncating, add `if (d.firstSeen() == null) continue;` (or substitute `Instant.now()`), and likewise guard `d.lastSeen()`.
+
+## 27. `Intr006KnownIndicatorRule` — silent fallback on bad seed file
+**Fix:** In `loadIndicators()`'s `catch`, add `LoggerFactory.getLogger(...).warn("Failed to load known_test_indicators.json, using hardcoded defaults", e);` before returning the fallback set.
+
+## 28. `LogController.getLogs` — unbounded page/size
+**Fix:** Add `page = Math.max(0, page); size = Math.min(Math.max(1, size), 100);` at the top of `getLogs`.
+
+## 29. `AssistantService.getStatus` — hardcoded FALLBACK
+**Fix:** Inject `@Value("${app.llm.provider:NONE}") String provider` and return `new StatusResponse("NONE".equalsIgnoreCase(provider) ? "FALLBACK" : "LLM", !"NONE".equalsIgnoreCase(provider));`.
+
+## 30. `CorrelationService.withinProximity` — NPE on null timestamps
+**Fix:** At the top add `if (aStart == null || aEnd == null || bStart == null || bEnd == null) return false;` before the interval comparisons.

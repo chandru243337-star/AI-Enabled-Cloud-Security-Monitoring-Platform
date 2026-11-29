@@ -77,3 +77,7 @@ export async function apiRequest(path, options = {}) {
         throw err;
     }
 }
+
+// Alias for pages importing apiFetch
+export const apiFetch = apiRequest;
+

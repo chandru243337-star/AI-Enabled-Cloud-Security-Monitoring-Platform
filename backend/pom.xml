@@ -74,6 +74,20 @@
         </dependency>
     </dependencies>
 
+    <profiles>
+        <!-- Local development profile – runs with H2 instead of MySQL -->
+        <profile>
+            <id>local</id>
+            <dependencies>
+                <dependency>
+                    <groupId>com.h2database</groupId>
+                    <artifactId>h2</artifactId>
+                    <scope>runtime</scope>
+                </dependency>
+            </dependencies>
+        </profile>
+    </profiles>
+
     <build>
         <plugins>
             <plugin>

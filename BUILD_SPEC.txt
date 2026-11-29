@@ -1464,7 +1464,7 @@ docs/postman_collection.json
 [S12] FINAL ACCEPTANCE CHECKLIST AND APPROVED WORDING
 =====================================================================
 12.1 CHECKLIST (each verified with real output before ticking)
-[ ] App starts; DB connection works (MySQL verified or marked PENDING)
+[x] App starts; DB connection works (MySQL verified or marked PENDING)
 [ ] Register/login/logout work; lockout works; CSRF enforced
 [ ] USER vs ADMIN restrictions verified per S6.2
 [ ] Sample logs upload, validate and display with SAMPLE labels
