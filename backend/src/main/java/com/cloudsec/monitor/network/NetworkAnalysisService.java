@@ -1,12 +1,18 @@
 package com.cloudsec.monitor.network;
 
-import com.cloudsec.monitor.common.Outcome;
+import com.cloudsec.monitor.common.DomainEnums.Outcome;
 import com.cloudsec.monitor.findings.Finding;
 import com.cloudsec.monitor.findings.FindingRepository;
 import com.cloudsec.monitor.logs.CloudLog;
 import com.cloudsec.monitor.logs.CloudLogRepository;
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.time.Instant;
 import java.time.ZoneOffset;
@@ -185,4 +191,27 @@ public class NetworkAnalysisService {
             List<TimelinePoint> bytesPerHour,
             List<Finding> unusualPatterns
     ) {}
+
+    @RestController
+    @RequestMapping("/api/network")
+    public static class NetworkController {
+
+        private final NetworkAnalysisService networkAnalysisService;
+
+        public NetworkController(NetworkAnalysisService networkAnalysisService) {
+            this.networkAnalysisService = networkAnalysisService;
+        }
+
+        @GetMapping("/summary")
+        public ResponseEntity<NetworkSummary> getSummary(
+                @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) Instant from,
+                @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) Instant to,
+                @RequestParam(required = false) String sourceIp,
+                @RequestParam(required = false) String destIp,
+                @RequestParam(required = false) String protocol,
+                @RequestParam(required = false) String outcome
+        ) {
+            return ResponseEntity.ok(networkAnalysisService.getSummary(from, to, sourceIp, destIp, protocol, outcome));
+        }
+    }
 }

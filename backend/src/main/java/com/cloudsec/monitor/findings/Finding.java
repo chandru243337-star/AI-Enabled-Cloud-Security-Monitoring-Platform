@@ -1,7 +1,7 @@
 package com.cloudsec.monitor.findings;
 
-import com.cloudsec.monitor.common.Provenance;
-import com.cloudsec.monitor.common.Severity;
+import com.cloudsec.monitor.common.DomainEnums.Provenance;
+import com.cloudsec.monitor.common.DomainEnums.Severity;
 import jakarta.persistence.*;
 import java.time.Instant;
 

@@ -1,18 +1,22 @@
 package com.cloudsec.monitor.alerts;
 
-import com.cloudsec.monitor.auth.AuditService;
-import com.cloudsec.monitor.common.AlertStatus;
-import com.cloudsec.monitor.common.Provenance;
-import com.cloudsec.monitor.common.SafeText;
-import com.cloudsec.monitor.common.Severity;
+import com.cloudsec.monitor.audit.AuditLog.AuditService;
+import com.cloudsec.monitor.common.DomainEnums.AlertStatus;
+import com.cloudsec.monitor.common.DomainEnums.Provenance;
+import com.cloudsec.monitor.common.CommonUtils.SafeText;
+import com.cloudsec.monitor.common.DomainEnums.Severity;
 import com.cloudsec.monitor.correlation.SecurityEvent;
 import com.cloudsec.monitor.correlation.SecurityEventRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
+
+import java.security.Principal;
 
 import java.time.Instant;
 import java.util.*;
@@ -151,5 +155,42 @@ public class AlertService {
         auditService.record(alert.getUpdatedBy(), "ALERT_STATUS", "alert", saved.getId(),
                 "Transitioned " + current + " -> " + target);
         return saved;
+    }
+
+    @RestController
+    @RequestMapping("/api/alerts")
+    public static class AlertController {
+
+        private final AlertService alertService;
+
+        public AlertController(AlertService alertService) {
+            this.alertService = alertService;
+        }
+
+        @GetMapping
+        public ResponseEntity<List<Alert>> getAlerts(
+                @RequestParam(required = false) String status,
+                @RequestParam(required = false) String severity,
+                @RequestParam(required = false) String provenance,
+                @RequestParam(required = false) String q
+        ) {
+            return ResponseEntity.ok(alertService.getAlerts(status, severity, provenance, q));
+        }
+
+        @GetMapping("/{id}")
+        public ResponseEntity<Alert> getAlertById(@PathVariable Long id) {
+            return ResponseEntity.ok(alertService.getAlertById(id));
+        }
+
+        @PatchMapping("/{id}/status")
+        public ResponseEntity<Alert> updateStatus(
+                @PathVariable Long id,
+                @RequestBody StatusUpdateRequest req,
+                Principal principal) {
+            String username = principal != null ? principal.getName() : "anonymous";
+            return ResponseEntity.ok(alertService.updateStatus(id, req.status(), req.comment(), username));
+        }
+
+        public record StatusUpdateRequest(AlertStatus status, String comment) {}
     }
 }

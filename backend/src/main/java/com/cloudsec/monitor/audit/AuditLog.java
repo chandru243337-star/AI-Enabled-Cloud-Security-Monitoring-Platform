@@ -1,6 +1,9 @@
 package com.cloudsec.monitor.audit;
 
+import com.cloudsec.monitor.common.CommonUtils.SafeText;
 import jakarta.persistence.*;
+import org.springframework.stereotype.Service;
+
 import java.time.Instant;
 
 @Entity
@@ -54,4 +57,31 @@ public class AuditLog {
 
     public Instant getCreatedAt() { return createdAt; }
     public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
+
+    @Service
+    public static class AuditService {
+
+        private final AuditRepository auditRepository;
+
+        public AuditService(AuditRepository auditRepository) {
+            this.auditRepository = auditRepository;
+        }
+
+        public void record(String actor, String action, String entityType, Long entityId, String details) {
+            AuditLog entry = new AuditLog();
+            entry.setActor(SafeText.truncate(actor, 100));
+            entry.setAction(action);
+            entry.setEntityType(entityType);
+            entry.setEntityId(entityId);
+            if (details != null) {
+                entry.setDetails(SafeText.truncate(details, 500));
+            }
+            entry.setCreatedAt(Instant.now());
+            auditRepository.save(entry);
+        }
+
+        public void record(String actor, String action, String details) {
+            record(actor, action, null, null, details);
+        }
+    }
 }

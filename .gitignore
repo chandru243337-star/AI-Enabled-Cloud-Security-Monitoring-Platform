@@ -9,9 +9,10 @@ target/
 *.jar
 *.war
 
-# Logs
+# Logs (anchor to root/backend so Java package com.cloudsec.monitor.logs is tracked)
+/logs/
+/backend/logs/
 *.log
-logs/
 
 # IDE and Editor files
 .idea/
@@ -23,8 +24,23 @@ logs/
 .project
 .classpath
 
-# Graphify cache
+# Graphify cache and machine-local sidecars
 graphify-out/cache/
+graphify-out/.graphify_python
+graphify-out/.graphify_root
+graphify-out/.graphify_build_state.json
+graphify-out/.graphify_labels.pending.json
+graphify-out/.graphify_labels.json.sig
+graphify-out/graph.html
+
+# Obsidian transient UI state & generated graph export
+Memory/.obsidian/workspace.json
+Memory/Graph/
+
+# Local H2 database files
+backend/data/
+*.mv.db
+*.trace.db
 
 # OS files
 Thumbs.db

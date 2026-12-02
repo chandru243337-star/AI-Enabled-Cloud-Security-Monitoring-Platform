@@ -1,6 +1,6 @@
 package com.cloudsec.monitor.incidents;
 
-import com.cloudsec.monitor.common.IncidentStatus;
+import com.cloudsec.monitor.common.DomainEnums.IncidentStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 

@@ -1,16 +1,20 @@
 package com.cloudsec.monitor.response;
 
-import com.cloudsec.monitor.auth.AuditService;
-import com.cloudsec.monitor.common.IpUtils;
-import com.cloudsec.monitor.common.SafeText;
+import com.cloudsec.monitor.audit.AuditLog.AuditService;
+import com.cloudsec.monitor.common.CommonUtils.IpUtils;
+import com.cloudsec.monitor.common.CommonUtils.SafeText;
 import com.cloudsec.monitor.incidents.IncidentTimelineEntry;
 import com.cloudsec.monitor.incidents.IncidentTimelineRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.security.Principal;
 import java.time.Instant;
 import java.util.List;
 import java.util.Set;
@@ -181,4 +185,68 @@ public class ResponseActionService {
     public record ProposeRequest(String actionType, String targetValue, Long incidentId, Long alertId, String reason) {}
     public record ApproveRequest(Boolean confirmSimulation, String note) {}
     public record NoteRequest(String note) {}
+
+    @RestController
+    @RequestMapping("/api/response-actions")
+    public static class ResponseActionController {
+
+        private final ResponseActionService service;
+
+        public ResponseActionController(ResponseActionService service) {
+            this.service = service;
+        }
+
+        @PostMapping
+        public ResponseEntity<ResponseAction> propose(
+                @RequestBody ProposeRequest req,
+                Principal principal) {
+            String actor = principal != null ? principal.getName() : "anonymous";
+            return ResponseEntity.ok(service.propose(req, actor));
+        }
+
+        @GetMapping
+        public ResponseEntity<List<ResponseAction>> getAll() {
+            return ResponseEntity.ok(service.getAll());
+        }
+
+        @GetMapping("/{id}")
+        public ResponseEntity<ResponseAction> getById(@PathVariable Long id) {
+            return ResponseEntity.ok(service.getById(id));
+        }
+
+        @GetMapping("/blocklist")
+        public ResponseEntity<List<ResponseAction>> getBlocklist() {
+            return ResponseEntity.ok(service.getActiveBlocklist());
+        }
+
+        @PostMapping("/{id}/approve")
+        @PreAuthorize("hasRole('ADMIN')")
+        public ResponseEntity<ResponseAction> approve(
+                @PathVariable Long id,
+                @RequestBody ApproveRequest req,
+                Principal principal) {
+            String actor = principal != null ? principal.getName() : "anonymous";
+            return ResponseEntity.ok(service.approve(id, req, actor));
+        }
+
+        @PostMapping("/{id}/reject")
+        @PreAuthorize("hasRole('ADMIN')")
+        public ResponseEntity<ResponseAction> reject(
+                @PathVariable Long id,
+                @RequestBody(required = false) NoteRequest req,
+                Principal principal) {
+            String actor = principal != null ? principal.getName() : "anonymous";
+            return ResponseEntity.ok(service.reject(id, req, actor));
+        }
+
+        @PostMapping("/{id}/revert")
+        @PreAuthorize("hasRole('ADMIN')")
+        public ResponseEntity<ResponseAction> revert(
+                @PathVariable Long id,
+                @RequestBody(required = false) NoteRequest req,
+                Principal principal) {
+            String actor = principal != null ? principal.getName() : "anonymous";
+            return ResponseEntity.ok(service.revert(id, req, actor));
+        }
+    }
 }

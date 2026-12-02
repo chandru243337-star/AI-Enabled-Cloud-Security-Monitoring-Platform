@@ -1,21 +1,26 @@
 package com.cloudsec.monitor.cspm;
 
-import com.cloudsec.monitor.auth.AuditService;
-import com.cloudsec.monitor.common.Provenance;
-import com.cloudsec.monitor.common.SafeText;
-import com.cloudsec.monitor.config.AppProperties;
-import com.cloudsec.monitor.cspm.checks.CspmCheck;
+import com.cloudsec.monitor.audit.AuditLog.AuditService;
+import com.cloudsec.monitor.common.DomainEnums.Provenance;
+import com.cloudsec.monitor.common.CommonUtils.SafeText;
+import com.cloudsec.monitor.config.AppConfig.AppProperties;
+import com.cloudsec.monitor.cspm.checks.CspmChecks.CspmCheck;
 import com.cloudsec.monitor.findings.Finding;
 import com.cloudsec.monitor.findings.FindingRepository;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.nio.charset.StandardCharsets;
+import java.security.Principal;
 import java.time.Instant;
 import java.util.*;
 
@@ -194,4 +199,42 @@ public class CspmService {
             int resolved,
             String provenance
     ) {}
+
+    @RestController
+    @RequestMapping("/api/cspm")
+    public static class CspmController {
+
+        private final CspmService cspmService;
+
+        public CspmController(CspmService cspmService) {
+            this.cspmService = cspmService;
+        }
+
+        @PostMapping(value = "/resources/upload", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+        @PreAuthorize("hasRole('ADMIN')")
+        public ResponseEntity<Map<String, Object>> uploadResources(
+                @RequestParam("file") MultipartFile file,
+                Principal principal) {
+            String username = principal != null ? principal.getName() : "anonymous";
+            return ResponseEntity.ok(cspmService.uploadResources(file, username));
+        }
+
+        @GetMapping("/resources")
+        public ResponseEntity<List<ConfigResource>> getResources() {
+            return ResponseEntity.ok(cspmService.getResources());
+        }
+
+        @PostMapping("/scan")
+        @PreAuthorize("hasRole('ADMIN')")
+        public ResponseEntity<ScanSummary> runScan(Principal principal) {
+            String username = principal != null ? principal.getName() : "anonymous";
+            return ResponseEntity.ok(cspmService.runScan(username));
+        }
+
+        @GetMapping("/findings")
+        public ResponseEntity<List<Finding>> getCspmFindings(
+                @RequestParam(required = false) Boolean active) {
+            return ResponseEntity.ok(cspmService.getCspmFindings(active));
+        }
+    }
 }

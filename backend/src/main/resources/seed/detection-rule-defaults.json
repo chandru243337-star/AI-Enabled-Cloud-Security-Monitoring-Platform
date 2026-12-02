@@ -77,8 +77,8 @@
     "category": "INTRUSION",
     "severity": "HIGH",
     "enabled": true,
-    "description": "Fires when any event involves a source or destination IP listed in known_test_indicators.json.",
-    "paramsJson": "{}"
+    "description": "Fires when any event involves a source or destination IP listed in the indicator watchlist.",
+    "paramsJson": "{\"indicators\":[\"203.0.113.50\",\"203.0.113.77\",\"203.0.113.99\",\"198.51.100.200\",\"192.0.2.99\"]}"
   },
   {
     "ruleId": "INTR-007",

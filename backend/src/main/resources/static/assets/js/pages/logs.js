@@ -1,9 +1,9 @@
 /**
  * logs.js - Normalized Cloud Logs Viewer & Upload Page
  */
-import { apiRequest } from "../api.js";
-import { getCurrentUser } from "../auth.js";
 import {
+    apiRequest,
+    getCurrentUser,
     el,
     createBadge,
     createSeverityBadge,
@@ -12,7 +12,7 @@ import {
     showLoading,
     showEmpty,
     showError
-} from "../ui.js";
+} from "../core.js";
 
 const CATEGORIES = [
     "AUTHENTICATION", "AUTHORIZATION", "IAM_CHANGE",

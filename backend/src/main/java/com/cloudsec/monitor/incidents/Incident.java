@@ -1,7 +1,7 @@
 package com.cloudsec.monitor.incidents;
 
-import com.cloudsec.monitor.common.IncidentStatus;
-import com.cloudsec.monitor.common.Severity;
+import com.cloudsec.monitor.common.DomainEnums.IncidentStatus;
+import com.cloudsec.monitor.common.DomainEnums.Severity;
 import jakarta.persistence.*;
 import java.time.Instant;
 

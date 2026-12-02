@@ -1,22 +1,13 @@
 /**
  * router.js - Hash Routing and Navigation Controller
  */
-import { checkAuth, getCurrentUser, logout } from "./auth.js";
-import { renderPlaceholder } from "./pages/placeholder.js";
-import { renderLogin } from "./pages/login.js";
-import { renderRegister } from "./pages/register.js";
+import { checkAuth, logout } from "./core.js";
+import { renderLogin, renderRegister } from "./pages/auth.js";
 import { renderLogs } from "./pages/logs.js";
-import { renderCspm } from "./pages/cspm.js";
-import { renderCompliance } from "./pages/compliance.js";
-import { renderFindings } from "./pages/findings.js";
-import { renderDetection } from "./pages/detection.js";
-import { renderNetwork } from "./pages/network.js";
-import { renderDashboard } from "./pages/dashboard.js";
-import { renderAlerts } from "./pages/alerts.js";
-import { renderIncidents } from "./pages/incidents.js";
-import { renderResponse } from "./pages/response.js";
-import { renderAssistant } from "./pages/assistant.js";
-import { renderReports } from "./pages/reports.js";
+import { renderCspm, renderCompliance } from "./pages/posture.js";
+import { renderFindings, renderDetection, renderNetwork } from "./pages/threat.js";
+import { renderDashboard, renderAssistant, renderReports } from "./pages/overview.js";
+import { renderAlerts, renderIncidents, renderResponse } from "./pages/secops.js";
 
 let renderSeq = 0;
 

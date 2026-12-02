@@ -1,8 +1,8 @@
 package com.cloudsec.monitor.cspm;
 
-import com.cloudsec.monitor.common.Provenance;
-import com.cloudsec.monitor.common.Severity;
-import com.cloudsec.monitor.cspm.checks.*;
+import com.cloudsec.monitor.common.DomainEnums.Provenance;
+import com.cloudsec.monitor.common.DomainEnums.Severity;
+import com.cloudsec.monitor.cspm.checks.CspmChecks.*;
 import com.cloudsec.monitor.findings.Finding;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;

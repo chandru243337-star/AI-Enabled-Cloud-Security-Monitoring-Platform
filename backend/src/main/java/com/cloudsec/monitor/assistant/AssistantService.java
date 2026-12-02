@@ -2,10 +2,10 @@ package com.cloudsec.monitor.assistant;
 
 import com.cloudsec.monitor.alerts.Alert;
 import com.cloudsec.monitor.alerts.AlertRepository;
-import com.cloudsec.monitor.common.AlertStatus;
-import com.cloudsec.monitor.common.IncidentStatus;
-import com.cloudsec.monitor.common.IpUtils;
-import com.cloudsec.monitor.common.Severity;
+import com.cloudsec.monitor.common.DomainEnums.AlertStatus;
+import com.cloudsec.monitor.common.DomainEnums.IncidentStatus;
+import com.cloudsec.monitor.common.CommonUtils.IpUtils;
+import com.cloudsec.monitor.common.DomainEnums.Severity;
 import com.cloudsec.monitor.compliance.ComplianceService;
 import com.cloudsec.monitor.findings.Finding;
 import com.cloudsec.monitor.findings.FindingRepository;
@@ -14,8 +14,10 @@ import com.cloudsec.monitor.logs.CloudLogRepository;
 import com.cloudsec.monitor.response.ResponseActionService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.*;
@@ -157,4 +159,27 @@ public class AssistantService {
     public record StatusResponse(String mode, boolean providerConfigured) {}
     public record SourceRef(String type, String id, String label) {}
     public record AskResponse(String answer, String mode, List<SourceRef> sources, String disclaimer) {}
+
+    @RestController
+    @RequestMapping("/api/assistant")
+    public static class AssistantController {
+
+        private final AssistantService assistantService;
+
+        public AssistantController(AssistantService assistantService) {
+            this.assistantService = assistantService;
+        }
+
+        @GetMapping("/status")
+        public ResponseEntity<StatusResponse> status() {
+            return ResponseEntity.ok(assistantService.getStatus());
+        }
+
+        @PostMapping("/ask")
+        public ResponseEntity<AskResponse> ask(@RequestBody AskRequest req) {
+            return ResponseEntity.ok(assistantService.ask(req != null ? req.question() : null));
+        }
+
+        public record AskRequest(String question) {}
+    }
 }

@@ -2,16 +2,19 @@ package com.cloudsec.monitor.incidents;
 
 import com.cloudsec.monitor.alerts.Alert;
 import com.cloudsec.monitor.alerts.AlertRepository;
-import com.cloudsec.monitor.auth.AuditService;
-import com.cloudsec.monitor.common.AlertStatus;
-import com.cloudsec.monitor.common.IncidentStatus;
-import com.cloudsec.monitor.common.SafeText;
-import com.cloudsec.monitor.common.Severity;
+import com.cloudsec.monitor.audit.AuditLog.AuditService;
+import com.cloudsec.monitor.common.DomainEnums.AlertStatus;
+import com.cloudsec.monitor.common.DomainEnums.IncidentStatus;
+import com.cloudsec.monitor.common.CommonUtils.SafeText;
+import com.cloudsec.monitor.common.DomainEnums.Severity;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.security.Principal;
 import java.time.Instant;
 import java.util.*;
 
@@ -201,4 +204,74 @@ public class IncidentService {
 
     public record CreateIncidentRequest(String title, String description, List<Long> alertIds, String assignee) {}
     public record IncidentDetail(Incident incident, List<Alert> alerts, List<IncidentTimelineEntry> timeline) {}
+
+    @RestController
+    @RequestMapping("/api/incidents")
+    public static class IncidentController {
+
+        private final IncidentService incidentService;
+
+        public IncidentController(IncidentService incidentService) {
+            this.incidentService = incidentService;
+        }
+
+        @PostMapping
+        public ResponseEntity<Incident> createIncident(
+                @RequestBody CreateIncidentRequest req,
+                Principal principal) {
+            String actor = principal != null ? principal.getName() : "anonymous";
+            return ResponseEntity.ok(incidentService.createIncident(req, actor));
+        }
+
+        @GetMapping
+        public ResponseEntity<List<Incident>> getAll() {
+            return ResponseEntity.ok(incidentService.getAllIncidents());
+        }
+
+        @GetMapping("/{id}")
+        public ResponseEntity<IncidentDetail> getDetail(@PathVariable Long id) {
+            return ResponseEntity.ok(incidentService.getIncidentDetail(id));
+        }
+
+        @PatchMapping("/{id}/status")
+        public ResponseEntity<Incident> updateStatus(
+                @PathVariable Long id,
+                @RequestBody StatusReq req,
+                Principal principal) {
+            String actor = principal != null ? principal.getName() : "anonymous";
+            return ResponseEntity.ok(incidentService.updateStatus(id, req.status(), actor));
+        }
+
+        @PatchMapping("/{id}/assignee")
+        public ResponseEntity<Incident> updateAssignee(
+                @PathVariable Long id,
+                @RequestBody AssigneeReq req,
+                Principal principal) {
+            String actor = principal != null ? principal.getName() : "anonymous";
+            return ResponseEntity.ok(incidentService.updateAssignee(id, req.assignee(), actor));
+        }
+
+        @PostMapping("/{id}/notes")
+        public ResponseEntity<IncidentTimelineEntry> addNote(
+                @PathVariable Long id,
+                @RequestBody NoteReq req,
+                Principal principal) {
+            String actor = principal != null ? principal.getName() : "anonymous";
+            return ResponseEntity.ok(incidentService.addNote(id, req.text(), actor));
+        }
+
+        @PostMapping("/{id}/alerts")
+        public ResponseEntity<Incident> linkAlerts(
+                @PathVariable Long id,
+                @RequestBody AlertsReq req,
+                Principal principal) {
+            String actor = principal != null ? principal.getName() : "anonymous";
+            return ResponseEntity.ok(incidentService.linkAlerts(id, req.alertIds(), actor));
+        }
+
+        public record StatusReq(IncidentStatus status) {}
+        public record AssigneeReq(String assignee) {}
+        public record NoteReq(String text) {}
+        public record AlertsReq(List<Long> alertIds) {}
+    }
 }

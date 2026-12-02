@@ -4,11 +4,11 @@ import com.cloudsec.monitor.alerts.Alert;
 import com.cloudsec.monitor.alerts.AlertRepository;
 import com.cloudsec.monitor.auth.UserEntity;
 import com.cloudsec.monitor.auth.UserRepository;
-import com.cloudsec.monitor.common.AlertStatus;
-import com.cloudsec.monitor.common.EventCategory;
-import com.cloudsec.monitor.common.Outcome;
-import com.cloudsec.monitor.common.Provenance;
-import com.cloudsec.monitor.common.Severity;
+import com.cloudsec.monitor.common.DomainEnums.AlertStatus;
+import com.cloudsec.monitor.common.DomainEnums.EventCategory;
+import com.cloudsec.monitor.common.DomainEnums.Outcome;
+import com.cloudsec.monitor.common.DomainEnums.Provenance;
+import com.cloudsec.monitor.common.DomainEnums.Severity;
 import com.cloudsec.monitor.correlation.SecurityEvent;
 import com.cloudsec.monitor.correlation.SecurityEventRepository;
 import com.cloudsec.monitor.findings.Finding;
@@ -17,13 +17,18 @@ import com.cloudsec.monitor.incidents.Incident;
 import com.cloudsec.monitor.incidents.IncidentRepository;
 import com.cloudsec.monitor.logs.CloudLog;
 import com.cloudsec.monitor.logs.CloudLogRepository;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.test.context.ActiveProfiles;
 
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -187,5 +192,62 @@ class PersistenceRoundTripTest {
         se.setCreatedAt(Instant.now());
         se.setUpdatedAt(Instant.now());
         return se;
+    }
+
+    @Nested
+    class CloudLogRepositoryTests {
+
+        private Instant base;
+
+        @BeforeEach
+        void setUp() {
+            cloudLogRepo.deleteAll();
+            base = Instant.parse("2026-03-10T10:00:00Z");
+            cloudLogRepo.save(makeOrderedLog(1L, base.plus(10, ChronoUnit.MINUTES), "CLOUDTRAIL", "hash1"));
+            cloudLogRepo.save(makeOrderedLog(1L, base.plus(2, ChronoUnit.MINUTES), "CLOUDTRAIL", "hash2"));
+            cloudLogRepo.save(makeOrderedLog(2L, base.plus(5, ChronoUnit.MINUTES), "VPC_FLOW", "hash3"));
+        }
+
+        private CloudLog makeOrderedLog(Long uploadId, Instant eventTime, String sourceType, String hash) {
+            CloudLog log = new CloudLog();
+            log.setUploadId(uploadId);
+            log.setEventTime(eventTime);
+            log.setIngestedAt(Instant.now());
+            log.setSourceType(sourceType);
+            log.setProvenance(Provenance.SAMPLE);
+            log.setEventCategory(EventCategory.AUTHENTICATION);
+            log.setOutcome(Outcome.SUCCESS);
+            log.setSeverity(Severity.INFO);
+            log.setDedupeHash(hash);
+            return log;
+        }
+
+        @Test
+        void findAllOrderedByEventTime_returnsAscendingOrder() {
+            Page<CloudLog> page = cloudLogRepo.findAllOrderedByEventTime(PageRequest.of(0, 10));
+            assertThat(page.getTotalElements()).isEqualTo(3);
+            assertThat(page.getContent().get(0).getDedupeHash()).isEqualTo("hash2");
+            assertThat(page.getContent().get(1).getDedupeHash()).isEqualTo("hash3");
+            assertThat(page.getContent().get(2).getDedupeHash()).isEqualTo("hash1");
+        }
+
+        @Test
+        void findByUploadIdOrderedByEventTime_filtersByUploadAndOrders() {
+            Page<CloudLog> page = cloudLogRepo.findByUploadIdOrderedByEventTime(1L, PageRequest.of(0, 10));
+            assertThat(page.getTotalElements()).isEqualTo(2);
+            assertThat(page.getContent().get(0).getDedupeHash()).isEqualTo("hash2");
+            assertThat(page.getContent().get(1).getDedupeHash()).isEqualTo("hash1");
+        }
+
+        @Test
+        void findByTimeRangeOrderedByEventTime_filtersRange() {
+            Page<CloudLog> page = cloudLogRepo.findByTimeRangeOrderedByEventTime(
+                    base.plus(4, ChronoUnit.MINUTES),
+                    base.plus(11, ChronoUnit.MINUTES),
+                    PageRequest.of(0, 10));
+            assertThat(page.getTotalElements()).isEqualTo(2);
+            assertThat(page.getContent().get(0).getDedupeHash()).isEqualTo("hash3");
+            assertThat(page.getContent().get(1).getDedupeHash()).isEqualTo("hash1");
+        }
     }
 }

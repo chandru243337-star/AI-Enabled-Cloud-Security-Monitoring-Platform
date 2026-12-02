@@ -1,6 +1,6 @@
 package com.cloudsec.monitor.alerts;
 
-import com.cloudsec.monitor.common.AlertStatus;
+import com.cloudsec.monitor.common.DomainEnums.AlertStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import java.util.List;

@@ -1,5 +1,6 @@
 package com.cloudsec.monitor.config;
 
+import com.cloudsec.monitor.config.AppConfig.AppUserDetailsService;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

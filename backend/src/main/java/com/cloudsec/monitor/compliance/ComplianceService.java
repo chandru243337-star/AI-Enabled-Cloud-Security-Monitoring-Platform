@@ -1,18 +1,22 @@
 package com.cloudsec.monitor.compliance;
 
-import com.cloudsec.monitor.auth.AuditService;
-import com.cloudsec.monitor.common.SafeText;
+import com.cloudsec.monitor.audit.AuditLog.AuditService;
+import com.cloudsec.monitor.common.CommonUtils.SafeText;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.annotation.PostConstruct;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.io.InputStream;
 import java.math.BigDecimal;
+import java.security.Principal;
 import java.math.RoundingMode;
 import java.time.Instant;
 import java.util.*;
@@ -194,4 +198,35 @@ public class ComplianceService {
             List<FunctionScore> byFunction,
             List<NistControl> gaps
     ) {}
+
+    @RestController
+    @RequestMapping("/api/compliance")
+    public static class ComplianceController {
+
+        private final ComplianceService complianceService;
+
+        public ComplianceController(ComplianceService complianceService) {
+            this.complianceService = complianceService;
+        }
+
+        @GetMapping("/controls")
+        public ResponseEntity<Map<String, List<NistControl>>> getControls() {
+            return ResponseEntity.ok(complianceService.getControlsGroupedByFunction());
+        }
+
+        @PutMapping("/controls/{id}")
+        @PreAuthorize("hasRole('ADMIN')")
+        public ResponseEntity<NistControl> updateControl(
+                @PathVariable Long id,
+                @RequestBody UpdateControlRequest req,
+                Principal principal) {
+            String username = principal != null ? principal.getName() : "anonymous";
+            return ResponseEntity.ok(complianceService.updateControl(id, req, username));
+        }
+
+        @GetMapping("/summary")
+        public ResponseEntity<ComplianceSummary> getSummary() {
+            return ResponseEntity.ok(complianceService.getSummary());
+        }
+    }
 }

@@ -1,7 +1,7 @@
 package com.cloudsec.monitor.findings;
 
-import com.cloudsec.monitor.common.Provenance;
-import com.cloudsec.monitor.common.Severity;
+import com.cloudsec.monitor.common.DomainEnums.Provenance;
+import com.cloudsec.monitor.common.DomainEnums.Severity;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

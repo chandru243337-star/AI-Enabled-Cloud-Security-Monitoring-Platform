@@ -1,14 +1,14 @@
 package com.cloudsec.monitor.detection;
 
 import com.cloudsec.monitor.alerts.AlertService;
-import com.cloudsec.monitor.auth.AuditService;
-import com.cloudsec.monitor.common.HashUtils;
-import com.cloudsec.monitor.common.Provenance;
-import com.cloudsec.monitor.common.Severity;
+import com.cloudsec.monitor.audit.AuditLog.AuditService;
+import com.cloudsec.monitor.common.CommonUtils.HashUtils;
+import com.cloudsec.monitor.common.DomainEnums.Provenance;
+import com.cloudsec.monitor.common.DomainEnums.Severity;
 import com.cloudsec.monitor.correlation.CorrelationService;
-import com.cloudsec.monitor.detection.rules.DetectionRuleEvaluator;
-import com.cloudsec.monitor.detection.rules.FindingDraft;
-import com.cloudsec.monitor.detection.rules.RuleContext;
+import com.cloudsec.monitor.detection.rules.DetectionRuleSupport.DetectionRuleEvaluator;
+import com.cloudsec.monitor.detection.rules.DetectionRuleSupport.FindingDraft;
+import com.cloudsec.monitor.detection.rules.DetectionRuleSupport.RuleContext;
 import com.cloudsec.monitor.findings.Finding;
 import com.cloudsec.monitor.findings.FindingRepository;
 import com.cloudsec.monitor.logs.CloudLog;
@@ -20,11 +20,15 @@ import org.springframework.core.io.ClassPathResource;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.io.InputStream;
+import java.security.Principal;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
@@ -297,4 +301,44 @@ public class DetectionRunService {
     public record RunRequest(String scope, Long uploadId, Instant from, Instant to) {}
 
     public record UpdateRuleRequest(Boolean enabled, String severity, String paramsJson) {}
+
+    @RestController
+    @RequestMapping("/api/detections")
+    public static class DetectionController {
+
+        private final DetectionRunService detectionRunService;
+
+        public DetectionController(DetectionRunService detectionRunService) {
+            this.detectionRunService = detectionRunService;
+        }
+
+        @PostMapping("/run")
+        @PreAuthorize("hasRole('ADMIN')")
+        public ResponseEntity<DetectionRun> runDetection(
+                @RequestBody(required = false) RunRequest req,
+                Principal principal) {
+            String username = principal != null ? principal.getName() : "anonymous";
+            return ResponseEntity.ok(detectionRunService.runDetection(req, username));
+        }
+
+        @GetMapping("/rules")
+        public ResponseEntity<List<DetectionRule>> getRules() {
+            return ResponseEntity.ok(detectionRunService.getAllRules());
+        }
+
+        @PutMapping("/rules/{ruleId}")
+        @PreAuthorize("hasRole('ADMIN')")
+        public ResponseEntity<DetectionRule> updateRule(
+                @PathVariable String ruleId,
+                @RequestBody UpdateRuleRequest req,
+                Principal principal) {
+            String username = principal != null ? principal.getName() : "anonymous";
+            return ResponseEntity.ok(detectionRunService.updateRule(ruleId, req, username));
+        }
+
+        @GetMapping("/runs")
+        public ResponseEntity<List<DetectionRun>> getRuns() {
+            return ResponseEntity.ok(detectionRunService.getAllRuns());
+        }
+    }
 }

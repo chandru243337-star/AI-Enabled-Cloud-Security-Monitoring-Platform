@@ -1,14 +1,16 @@
 package com.cloudsec.monitor.correlation;
 
-import com.cloudsec.monitor.common.HashUtils;
-import com.cloudsec.monitor.common.Provenance;
-import com.cloudsec.monitor.common.Severity;
+import com.cloudsec.monitor.common.CommonUtils.HashUtils;
+import com.cloudsec.monitor.common.DomainEnums.Provenance;
+import com.cloudsec.monitor.common.DomainEnums.Severity;
 import com.cloudsec.monitor.findings.Finding;
 import com.cloudsec.monitor.findings.FindingRepository;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
-import org.springframework.http.HttpStatus;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -272,5 +274,57 @@ public class CorrelationService {
         int ra = find(parent, a);
         int rb = find(parent, b);
         if (ra != rb) parent[rb] = ra;
+    }
+
+    public static final class SeverityModel {
+        private SeverityModel() {}
+
+        public record Result(Severity severity, List<String> appliedRules) {}
+
+        public static Result calculate(Severity highestMember, int distinctRuleCount, boolean hasHighCspmMatch) {
+            List<String> applied = new ArrayList<>();
+            Severity current = highestMember != null ? highestMember : Severity.INFO;
+            applied.add("R1:base=" + current.name());
+
+            if (distinctRuleCount >= 3) {
+                current = escalate(current);
+                applied.add("R2:distinctRules=" + distinctRuleCount + "->+1");
+            }
+            if (hasHighCspmMatch) {
+                current = escalate(current);
+                applied.add("R3:activeHighCspmMatch->+1");
+            }
+            return new Result(current, applied);
+        }
+
+        public static Severity escalate(Severity s) {
+            return switch (s) {
+                case INFO -> Severity.LOW;
+                case LOW -> Severity.MEDIUM;
+                case MEDIUM -> Severity.HIGH;
+                case HIGH, CRITICAL -> Severity.CRITICAL;
+            };
+        }
+    }
+
+    @RestController
+    @RequestMapping("/api/security-events")
+    public static class SecurityEventController {
+
+        private final CorrelationService correlationService;
+
+        public SecurityEventController(CorrelationService correlationService) {
+            this.correlationService = correlationService;
+        }
+
+        @GetMapping
+        public ResponseEntity<List<SecurityEvent>> getEvents() {
+            return ResponseEntity.ok(correlationService.getAllEvents());
+        }
+
+        @GetMapping("/{id}")
+        public ResponseEntity<SecurityEvent> getEventById(@PathVariable Long id) {
+            return ResponseEntity.ok(correlationService.getEventById(id));
+        }
     }
 }

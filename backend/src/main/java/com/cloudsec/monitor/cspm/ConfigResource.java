@@ -1,6 +1,6 @@
 package com.cloudsec.monitor.cspm;
 
-import com.cloudsec.monitor.common.Provenance;
+import com.cloudsec.monitor.common.DomainEnums.Provenance;
 import jakarta.persistence.*;
 import java.time.Instant;
 

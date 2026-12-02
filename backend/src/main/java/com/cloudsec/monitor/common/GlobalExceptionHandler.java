@@ -1,8 +1,10 @@
 package com.cloudsec.monitor.common;
 
+import com.cloudsec.monitor.common.CommonUtils.SafeText;
 import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
@@ -12,12 +14,50 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
+
+    public record ApiError(
+            Instant timestamp,
+            int status,
+            String error,
+            String message,
+            String path,
+            List<FieldErrorDetail> fieldErrors
+    ) {
+        public static ApiError of(int status, String error, String message, String path) {
+            return new ApiError(Instant.now(), status, error, message, path, List.of());
+        }
+
+        public static ApiError of(int status, String error, String message, String path, List<FieldErrorDetail> fieldErrors) {
+            return new ApiError(Instant.now(), status, error, message, path, fieldErrors != null ? fieldErrors : List.of());
+        }
+
+        public record FieldErrorDetail(String field, String message) {}
+    }
+
+    public record PageResponse<T>(
+            List<T> content,
+            int page,
+            int size,
+            long totalElements,
+            int totalPages
+    ) {
+        public static <T> PageResponse<T> from(Page<T> page) {
+            return new PageResponse<>(
+                    page.getContent(),
+                    page.getNumber(),
+                    page.getSize(),
+                    page.getTotalElements(),
+                    page.getTotalPages()
+            );
+        }
+    }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiError> handleValidationException(MethodArgumentNotValidException ex, HttpServletRequest request) {
